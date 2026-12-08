@@ -8010,7 +8010,175 @@ body[data-view-mode="classic"] .room3d-root {
       <a class="sim-v10-btn" href="https://github.com/clearyzm/mujoco-occlusion-nav/blob/main/RESULTS_v10.md" target="_blank" rel="noopener noreferrer">查看完整实验报告 (RESULTS_v10.md) ↗</a>
     </div>
   </article>
+<!-- === STAGE 03: MuJoCo 4.1 Unitree Go2 分层遮挡避障 3D 仿真 === -->
+<style>
+  .go2-showcase-card {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 24px;
+    border-radius: 18px;
+    background: var(--card-bg, #FFFFFF);
+    border: 1px solid var(--line-strong, #E6E1D6);
+    color: var(--text, #1F2328);
+  }
+  .go2-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .go2-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--pill-bg, #F3EFE6);
+    color: var(--text-muted, #4A453B);
+    font-weight: 500;
+  }
+  .go2-badge.accent {
+    background: #E6F4EE;
+    color: #0F6B4A;
+  }
+  .go2-video-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    background: #14171C;
+    margin: 16px 0 18px;
+  }
+  .go2-video-wrap video {
+    width: 100%;
+    display: block;
+  }
+  .go2-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) {
+    .go2-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .go2-kpi {
+    background: var(--pill-bg, #FAF7F1);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .go2-kpi-label {
+    font-size: 12px;
+    opacity: 0.72;
+    margin-bottom: 4px;
+  }
+  .go2-kpi-val {
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .go2-kpi-val.highlight { color: #0F6B4A; }
+  .go2-curve-details {
+    margin-top: 10px;
+    font-size: 13px;
+    opacity: 0.88;
+  }
+  .go2-curve-details summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .go2-curve-details img {
+    width: 100%;
+    max-width: 680px;
+    border-radius: 10px;
+    margin-top: 10px;
+    border: 1px solid var(--line-strong, #EFECE4);
+  }
+  .go2-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-strong, #EFECE4);
+  }
+  .go2-note {
+    font-size: 13px;
+    opacity: 0.75;
+    margin: 0;
+  }
+  .go2-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #1F2328;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .go2-btn:hover { opacity: 0.88; }
+</style>
 
+<article class="embodied-card go2-showcase-card reveal" id="go2-mujoco-results">
+  <div class="research-focus-head">
+    <div class="editorial-kicker" style="margin-bottom: 0;">STAGE 03 · 3D QUADRUPED BENCHMARK · MUJOCO 4.1 (UNITREE GO2)</div>
+    <span class="go2-badge accent">50-Seed Paired RL Benchmark</span>
+  </div>
+
+  <h3 class="research-focus-title" style="margin-top: 10px;">
+    第三步：3D 四足实机模型验证 — 宇树 Go2 分层遮挡感知安全导航
+  </h3>
+  <p class="research-focus-desc">
+    基于 MuJoCo 4.1 与 <code>MjSpec</code> 在宇树 Go2 3D 模型上构建 L 型盲区走廊、动态行人及机背 5 线激光雷达（±75°），采用“高层 PPO 导航规划 + 底层 12-DoF PD 小跑步态”分层控制架构。50 局同随机种子对比实验显示：在保持 100% 成功率与 0 碰撞的前提下，风险感知策略仅增加 9.1% 通行耗时，即将最小人机安全裕度大幅提升 80.7%。
+  </p>
+
+  <div class="go2-badge-row">
+    <span class="go2-badge">MuJoCo 4.1 · MjSpec</span>
+    <span class="go2-badge">Unitree Go2 (Menagerie)</span>
+    <span class="go2-badge">4-Core Parallel PPO (200k steps)</span>
+  </div>
+
+  <div class="go2-video-wrap">
+    <video autoplay loop muted playsinline controls>
+      <source src="./media/showcase_split.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="go2-kpi-grid">
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">最小行人安全距 (50 局)</div>
+      <div class="go2-kpi-val highlight">0.57 → 1.03 m (+80.7%)</div>
+    </div>
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">任务成功率 / 碰撞率</div>
+      <div class="go2-kpi-val">100% / 0.0%</div>
+    </div>
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">平均通行耗时代价</div>
+      <div class="go2-kpi-val">9.20 → 10.04 s (+9.1%)</div>
+    </div>
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">策略收敛度 (Explained Var)</div>
+      <div class="go2-kpi-val">0.997 (200k steps)</div>
+    </div>
+  </div>
+
+  <details class="go2-curve-details">
+    <summary>展开查看 PPO 训练收敛曲线与边界条件分析 (Training Curves &amp; Limitations)</summary>
+    <p style="margin: 8px 0 4px;">
+      <strong>边界条件说明：</strong>当前底层采用理想化 6-DoF 速度/姿态稳定器与 12-DoF PD 步态耦合，以在 CPU 上高效验证高层遮挡避障策略；后续计划替换为力矩级 RL 行走策略，并针对超高速突发人群（&gt; 1.2 m/s）引入世界模型风险预测。
+    </p>
+    <img src="./media/training_curves.png" alt="PPO Training Convergence Curves">
+  </details>
+
+  <div class="go2-footer">
+    <p class="go2-note">Built on MuJoCo 4.1, MuJoCo Menagerie &amp; Stable-Baselines3</p>
+    <a class="go2-btn" href="https://github.com/clearyzm/go2-occlusion-nav-mujoco" target="_blank" rel="noopener">
+      GitHub 复现仓库 ↗
+    </a>
+  </div>
+</article>
   <!-- 延伸产品笔记卡（单列全宽，简洁收尾） -->
   <div class="teaser-grid reveal" style="grid-template-columns:1fr;">
     <div class="teaser-card" role="button" tabindex="0" data-placeholder="ROBOT PRODUCT 02">
