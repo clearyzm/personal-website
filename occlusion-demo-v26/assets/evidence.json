@@ -1,0 +1,518 @@
+{
+  "source_files": {
+    "navigation_stage10/showcase/replay_data.json": "30e5819d00b531eac0fdea8c34577a2d0009cbfea981accddb3ca0d629183697",
+    "navigation_stage10/showcase/native_frames.json": "b511658a85123eb9e2d07897e214bbfd28a387ad8f41fe19c9cfc686acfb141d"
+  },
+  "runs": [
+    {
+      "behavior": "continue",
+      "method": "D",
+      "seed": 830,
+      "metrics": {
+        "layout": "crowd",
+        "behavior": "continue",
+        "seed": 830,
+        "split": "test",
+        "method": "D",
+        "engine": "MuJoCo 3.3.7",
+        "sensor": "multi-component controlled RGB-D",
+        "success": true,
+        "collision": false,
+        "collision_events": 0,
+        "timeout": false,
+        "near_miss": false,
+        "near_encounter_events": 0,
+        "elapsed_s": 15.9,
+        "completion_s": 15.9,
+        "waiting_s": 1.89,
+        "min_clearance_m": 0.44,
+        "path_m": 8.593,
+        "terminal_speed_mps": 0.0,
+        "settled_duration_s": 0.45,
+        "mean_control_ms": 17.6782,
+        "people_count": 8,
+        "observed_people_count": 5,
+        "people_seen_then_occluded": 5,
+        "people_reacquired": 5,
+        "primary_observed": true,
+        "primary_seen_then_occluded": true,
+        "primary_reacquired": true,
+        "max_simultaneous_detections": 3,
+        "created_track_count": 8,
+        "prediction_evidence_frames": 18,
+        "first_prediction_evidence_s": 1.8,
+        "physics_contact_pairs": [],
+        "depth_recovery_frames": 21,
+        "evaluated_detection_assignments": 112,
+        "diagnostic_id_switches": 0,
+        "diagnostic_actor_reassignments": 2,
+        "false_free_actor_frames": 0
+      },
+      "presentation": {
+        "evidence_time": 1.95,
+        "occlusion_time": 1.35,
+        "reappearance_time": 4.8,
+        "reversal_time": null,
+        "data_kind": "recorded_closed_loop",
+        "events": [
+          {
+            "time": 0,
+            "label": "建立观测",
+            "kind": "observation"
+          },
+          {
+            "time": 1.35,
+            "label": "进入遮挡",
+            "kind": "evaluation"
+          },
+          {
+            "time": 1.95,
+            "label": "预测促成减速",
+            "kind": "decision"
+          },
+          {
+            "time": 4.8,
+            "label": "实际再次检出",
+            "kind": "evaluation"
+          },
+          {
+            "time": 15.9,
+            "label": "到达并停稳",
+            "kind": "result"
+          }
+        ]
+      }
+    },
+    {
+      "behavior": "continue",
+      "method": "E",
+      "seed": 830,
+      "metrics": {
+        "layout": "crowd",
+        "behavior": "continue",
+        "seed": 830,
+        "split": "test",
+        "method": "E",
+        "engine": "MuJoCo 3.3.7",
+        "sensor": "multi-component controlled RGB-D",
+        "success": true,
+        "collision": false,
+        "collision_events": 0,
+        "timeout": false,
+        "near_miss": false,
+        "near_encounter_events": 0,
+        "elapsed_s": 15.9,
+        "completion_s": 15.9,
+        "waiting_s": 1.89,
+        "min_clearance_m": 0.44,
+        "path_m": 8.593,
+        "terminal_speed_mps": 0.0,
+        "settled_duration_s": 0.45,
+        "mean_control_ms": 26.981,
+        "people_count": 8,
+        "observed_people_count": 5,
+        "people_seen_then_occluded": 5,
+        "people_reacquired": 5,
+        "primary_observed": true,
+        "primary_seen_then_occluded": true,
+        "primary_reacquired": true,
+        "max_simultaneous_detections": 3,
+        "created_track_count": 8,
+        "prediction_evidence_frames": 18,
+        "first_prediction_evidence_s": 1.8,
+        "physics_contact_pairs": [],
+        "depth_recovery_frames": 21,
+        "evaluated_detection_assignments": 112,
+        "diagnostic_id_switches": 0,
+        "diagnostic_actor_reassignments": 2,
+        "false_free_actor_frames": 0
+      },
+      "presentation": {
+        "evidence_time": 1.95,
+        "occlusion_time": 1.35,
+        "reappearance_time": 4.8,
+        "reversal_time": null,
+        "data_kind": "recorded_closed_loop",
+        "events": [
+          {
+            "time": 0,
+            "label": "建立观测",
+            "kind": "observation"
+          },
+          {
+            "time": 1.35,
+            "label": "进入遮挡",
+            "kind": "evaluation"
+          },
+          {
+            "time": 1.95,
+            "label": "预测促成减速",
+            "kind": "decision"
+          },
+          {
+            "time": 4.8,
+            "label": "实际再次检出",
+            "kind": "evaluation"
+          },
+          {
+            "time": 15.9,
+            "label": "到达并停稳",
+            "kind": "result"
+          }
+        ]
+      }
+    },
+    {
+      "behavior": "reverse",
+      "method": "D",
+      "seed": 830,
+      "metrics": {
+        "layout": "crowd",
+        "behavior": "reverse",
+        "seed": 830,
+        "split": "test",
+        "method": "D",
+        "engine": "MuJoCo 3.3.7",
+        "sensor": "multi-component controlled RGB-D",
+        "success": true,
+        "collision": false,
+        "collision_events": 0,
+        "timeout": false,
+        "near_miss": false,
+        "near_encounter_events": 0,
+        "elapsed_s": 15.6,
+        "completion_s": 15.6,
+        "waiting_s": 2.112,
+        "min_clearance_m": 0.44,
+        "path_m": 8.5907,
+        "terminal_speed_mps": 0.0,
+        "settled_duration_s": 0.45,
+        "mean_control_ms": 13.3365,
+        "people_count": 8,
+        "observed_people_count": 5,
+        "people_seen_then_occluded": 5,
+        "people_reacquired": 4,
+        "primary_observed": true,
+        "primary_seen_then_occluded": true,
+        "primary_reacquired": false,
+        "max_simultaneous_detections": 3,
+        "created_track_count": 7,
+        "prediction_evidence_frames": 19,
+        "first_prediction_evidence_s": 1.8,
+        "physics_contact_pairs": [],
+        "depth_recovery_frames": 17,
+        "evaluated_detection_assignments": 100,
+        "diagnostic_id_switches": 1,
+        "diagnostic_actor_reassignments": 2,
+        "false_free_actor_frames": 0
+      },
+      "presentation": {
+        "evidence_time": 1.95,
+        "occlusion_time": 1.35,
+        "reappearance_time": null,
+        "reversal_time": 4.05,
+        "data_kind": "recorded_closed_loop",
+        "events": [
+          {
+            "time": 0,
+            "label": "建立观测",
+            "kind": "observation"
+          },
+          {
+            "time": 1.35,
+            "label": "进入遮挡",
+            "kind": "evaluation"
+          },
+          {
+            "time": 1.95,
+            "label": "预测促成减速",
+            "kind": "decision"
+          },
+          {
+            "time": 4.05,
+            "label": "实际折返",
+            "kind": "evaluation"
+          },
+          {
+            "time": 15.6,
+            "label": "到达并停稳",
+            "kind": "result"
+          }
+        ]
+      }
+    },
+    {
+      "behavior": "reverse",
+      "method": "E",
+      "seed": 830,
+      "metrics": {
+        "layout": "crowd",
+        "behavior": "reverse",
+        "seed": 830,
+        "split": "test",
+        "method": "E",
+        "engine": "MuJoCo 3.3.7",
+        "sensor": "multi-component controlled RGB-D",
+        "success": true,
+        "collision": false,
+        "collision_events": 0,
+        "timeout": false,
+        "near_miss": false,
+        "near_encounter_events": 0,
+        "elapsed_s": 21.0,
+        "completion_s": 21.0,
+        "waiting_s": 4.178,
+        "min_clearance_m": 0.44,
+        "path_m": 8.591,
+        "terminal_speed_mps": 0.0,
+        "settled_duration_s": 0.45,
+        "mean_control_ms": 17.9248,
+        "people_count": 8,
+        "observed_people_count": 6,
+        "people_seen_then_occluded": 6,
+        "people_reacquired": 5,
+        "primary_observed": true,
+        "primary_seen_then_occluded": true,
+        "primary_reacquired": false,
+        "max_simultaneous_detections": 3,
+        "created_track_count": 10,
+        "prediction_evidence_frames": 30,
+        "first_prediction_evidence_s": 1.8,
+        "physics_contact_pairs": [],
+        "depth_recovery_frames": 60,
+        "evaluated_detection_assignments": 136,
+        "diagnostic_id_switches": 0,
+        "diagnostic_actor_reassignments": 3,
+        "false_free_actor_frames": 0
+      },
+      "presentation": {
+        "evidence_time": 1.95,
+        "occlusion_time": 1.35,
+        "reappearance_time": null,
+        "reversal_time": 4.05,
+        "data_kind": "recorded_closed_loop",
+        "events": [
+          {
+            "time": 0,
+            "label": "建立观测",
+            "kind": "observation"
+          },
+          {
+            "time": 1.35,
+            "label": "进入遮挡",
+            "kind": "evaluation"
+          },
+          {
+            "time": 1.95,
+            "label": "预测促成减速",
+            "kind": "decision"
+          },
+          {
+            "time": 4.05,
+            "label": "实际折返",
+            "kind": "evaluation"
+          },
+          {
+            "time": 21.0,
+            "label": "到达并停稳",
+            "kind": "result"
+          }
+        ]
+      }
+    },
+    {
+      "behavior": "stop",
+      "method": "D",
+      "seed": 830,
+      "metrics": {
+        "layout": "crowd",
+        "behavior": "stop",
+        "seed": 830,
+        "split": "test",
+        "method": "D",
+        "engine": "MuJoCo 3.3.7",
+        "sensor": "multi-component controlled RGB-D",
+        "success": true,
+        "collision": false,
+        "collision_events": 0,
+        "timeout": false,
+        "near_miss": false,
+        "near_encounter_events": 0,
+        "elapsed_s": 18.3,
+        "completion_s": 18.3,
+        "waiting_s": 2.124,
+        "min_clearance_m": 0.44,
+        "path_m": 8.587,
+        "terminal_speed_mps": 0.0048,
+        "settled_duration_s": 0.45,
+        "mean_control_ms": 16.8317,
+        "people_count": 8,
+        "observed_people_count": 6,
+        "people_seen_then_occluded": 6,
+        "people_reacquired": 6,
+        "primary_observed": true,
+        "primary_seen_then_occluded": true,
+        "primary_reacquired": true,
+        "max_simultaneous_detections": 3,
+        "created_track_count": 9,
+        "prediction_evidence_frames": 19,
+        "first_prediction_evidence_s": 1.8,
+        "physics_contact_pairs": [],
+        "depth_recovery_frames": 32,
+        "evaluated_detection_assignments": 133,
+        "diagnostic_id_switches": 1,
+        "diagnostic_actor_reassignments": 4,
+        "false_free_actor_frames": 0
+      },
+      "presentation": {
+        "evidence_time": 1.95,
+        "occlusion_time": 1.35,
+        "reappearance_time": 6.75,
+        "reversal_time": null,
+        "data_kind": "recorded_closed_loop",
+        "events": [
+          {
+            "time": 0,
+            "label": "建立观测",
+            "kind": "observation"
+          },
+          {
+            "time": 1.35,
+            "label": "进入遮挡",
+            "kind": "evaluation"
+          },
+          {
+            "time": 1.95,
+            "label": "预测促成减速",
+            "kind": "decision"
+          },
+          {
+            "time": 6.75,
+            "label": "实际再次检出",
+            "kind": "evaluation"
+          },
+          {
+            "time": 18.3,
+            "label": "到达并停稳",
+            "kind": "result"
+          }
+        ]
+      }
+    },
+    {
+      "behavior": "stop",
+      "method": "E",
+      "seed": 830,
+      "metrics": {
+        "layout": "crowd",
+        "behavior": "stop",
+        "seed": 830,
+        "split": "test",
+        "method": "E",
+        "engine": "MuJoCo 3.3.7",
+        "sensor": "multi-component controlled RGB-D",
+        "success": true,
+        "collision": false,
+        "collision_events": 0,
+        "timeout": false,
+        "near_miss": false,
+        "near_encounter_events": 0,
+        "elapsed_s": 17.55,
+        "completion_s": 17.55,
+        "waiting_s": 3.766,
+        "min_clearance_m": 0.44,
+        "path_m": 8.6049,
+        "terminal_speed_mps": 0.0,
+        "settled_duration_s": 0.45,
+        "mean_control_ms": 20.8854,
+        "people_count": 8,
+        "observed_people_count": 6,
+        "people_seen_then_occluded": 6,
+        "people_reacquired": 6,
+        "primary_observed": true,
+        "primary_seen_then_occluded": true,
+        "primary_reacquired": true,
+        "max_simultaneous_detections": 4,
+        "created_track_count": 10,
+        "prediction_evidence_frames": 29,
+        "first_prediction_evidence_s": 1.8,
+        "physics_contact_pairs": [],
+        "depth_recovery_frames": 18,
+        "evaluated_detection_assignments": 154,
+        "diagnostic_id_switches": 1,
+        "diagnostic_actor_reassignments": 4,
+        "false_free_actor_frames": 0
+      },
+      "presentation": {
+        "evidence_time": 1.95,
+        "occlusion_time": 1.35,
+        "reappearance_time": 6.9,
+        "reversal_time": null,
+        "data_kind": "recorded_closed_loop",
+        "events": [
+          {
+            "time": 0,
+            "label": "建立观测",
+            "kind": "observation"
+          },
+          {
+            "time": 1.35,
+            "label": "进入遮挡",
+            "kind": "evaluation"
+          },
+          {
+            "time": 1.95,
+            "label": "预测促成减速",
+            "kind": "decision"
+          },
+          {
+            "time": 6.9,
+            "label": "实际再次检出",
+            "kind": "evaluation"
+          },
+          {
+            "time": 17.55,
+            "label": "到达并停稳",
+            "kind": "result"
+          }
+        ]
+      }
+    }
+  ],
+  "payload_sha256": "3805af6eb5c504399c81e9a8291d22ab99894d0e55de6bf22c7666eadab6eca0",
+  "no_new_experiments": true,
+  "retained_full_crowd_summary": [
+    {
+      "method": "D",
+      "n": 6,
+      "success": 6,
+      "collision": 0,
+      "timeout": 0,
+      "near_miss": 0,
+      "waiting": 2.7413,
+      "elapsed": 17.2,
+      "penalized_completion": 17.2,
+      "mean_tracks": 7.6667,
+      "id_switches": 5,
+      "reassignments": 17,
+      "depth_recovery_frames": 156,
+      "false_free_actor_frames": 0
+    },
+    {
+      "method": "E",
+      "n": 6,
+      "success": 6,
+      "collision": 0,
+      "timeout": 0,
+      "near_miss": 0,
+      "waiting": 3.329,
+      "elapsed": 18.275,
+      "penalized_completion": 18.275,
+      "mean_tracks": 9.3333,
+      "id_switches": 2,
+      "reassignments": 24,
+      "depth_recovery_frames": 224,
+      "false_free_actor_frames": 0
+    }
+  ]
+}
