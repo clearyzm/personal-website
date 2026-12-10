@@ -7646,7 +7646,7 @@ body[data-view-mode="classic"] .room3d-root {
     </div>
     <h3 class="research-focus-title" data-edit-id="embodied-research-title">室内轮式送餐机器人在行人临时遮挡下的安全视觉导航</h3>
     <p class="research-focus-desc" data-edit-id="embodied-research-desc">
-      面向高密度室内餐厅的真实配送场景（如出餐托盘对齐桌面、需兼顾<strong>防洒与低加加速度平顺控制</strong>的轮式送餐载体），我聚焦于<strong>部分可观测（POMDP）行人临时遮挡下的安全视觉导航</strong>。针对现有安全导航方法在行人短暂被隔断或人群遮挡后易出现保守停滞或突发碰撞的问题，我的核心研究设想是在<strong>约束强化学习（Constrained RL / PPO-Lagrangian）</strong>框架中显式引入<strong>遮挡时长</strong>、<strong>近期视觉观测</strong>与<strong>场景可见度</strong>，力争在同等安全底线下显著压缩不必要的等待时间。围绕这一硕士研究计划，我已按“<strong>问题诊断 → 经典规划基线与瓶颈剖析 → 3D 跨构型强化学习先导验证</strong>”完成以下三步递进实验：
+      面向高密度室内餐厅的真实配送场景（如出餐托盘对齐桌面、需兼顾<strong>防洒与低加加速度平顺控制</strong>的轮式送餐载体），我聚焦于<strong>部分可观测（POMDP）行人临时遮挡下的安全视觉导航</strong>。针对现有安全导航方法在行人短暂被隔断或人群遮挡后易出现保守停滞或突发碰撞的问题，我的核心研究设想是在<strong>约束强化学习（Constrained RL / PPO-Lagrangian）</strong>框架中显式引入<strong>遮挡时长</strong>、<strong>近期视觉观测</strong>与<strong>场景可见度</strong>，力争在同等安全底线下显著压缩不必要的等待时间。围绕这一硕士研究计划，我已按“<strong>问题诊断 → 经典规划基线与瓶颈剖析 → 3D 跨构型 RL 先导验证 → 轮式防洒双约束强化学习独立论文（IEEE RA-L 在审）</strong>”完成以下四步递进研究：
     </p>
     <div class="focus-pills">
       <span class="focus-pill">遮挡时长建模</span>
@@ -8262,6 +8262,67 @@ body[data-view-mode="classic"] .room3d-root {
     io.observe(v);
   })();
 </script>
+<article class="embodied-card go2-showcase-card reveal" id="ral-antispill-paper">
+  <div class="research-focus-head">
+    <div class="editorial-kicker" style="margin-bottom: 0;">STAGE 04 · SOLE-AUTHOR MANUSCRIPT · IEEE RA-L (UNDER REVIEW, ID: 26-8010)</div>
+    <span class="go2-badge accent">IEEE RA-L Under Review · 600 Rollouts</span>
+  </div>
+
+  <h3 class="research-focus-title" data-edit-id="stage4-title" style="margin-top: 10px;">
+    第四步：轮式防洒盲区导航基准与双约束 PPO-Lagrangian 独立论文（IEEE RA-L 在审）
+  </h3>
+  <p class="research-focus-desc" data-edit-id="stage4-desc">
+    将前三个阶段的研究收束为独立一作论文 <strong><em>Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation</em></strong>（已投稿 <strong>IEEE Robotics and Automation Letters</strong>，Manuscript ID: <code>26-8010</code>，预印本归档于 Zenodo）。在 MuJoCo 4.1 中构建了包含 3-DOF 非完整轮式底盘、3D 射线 LiDAR、上游玻璃瞥视窗与二维阻尼摆液体晃动模型的盲区送餐基准，提出结合 6 维有界反射遮挡时长信念与指数衰减可见度置信度的双约束 PPO-Lagrangian 控制器。
+  </p>
+
+  <div class="go2-badge-row">
+    <span class="go2-badge accent">Sole Author · Zimo Yang</span>
+    <span class="go2-badge">IEEE RA-L Under Review (26-8010)</span>
+    <span class="go2-badge">Zenodo DOI: 10.5281/zenodo.25041458</span>
+    <span class="go2-badge">MuJoCo 4.1 · 3 Seeds × 50 Eval × 4 Methods</span>
+  </div>
+
+  <div class="go2-kpi-grid">
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">行人碰撞率 (600 局配对)</div>
+      <div class="go2-kpi-val highlight">2.67% (p = 0.014)</div>
+    </div>
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">峰值液体晃动角</div>
+      <div class="go2-kpi-val highlight">18.73° (-54.7%)</div>
+    </div>
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">防洒越界率 (&gt;18°)</div>
+      <div class="go2-kpi-val">45.33% (p &lt; 0.001)</div>
+    </div>
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">跨种子成功率波动</div>
+      <div class="go2-kpi-val">±5.03% (降 &gt;2×)</div>
+    </div>
+  </div>
+
+  <div class="go2-tech-note">
+    <p data-edit-id="stage4-note">
+      <strong>600 局配对评测核心结论：</strong>在 3 个独立训练种子 × 50 个未见测试场景的配对评估中，本方法相比无约束 PPO 将峰值液体晃动降低 54.7%（41.37° → 18.73°）；相比 4 帧观测堆叠基线，在最小行人安全距（0.96 m vs. 0.88 m）、峰值晃动（18.73° vs. 21.64°）、防洒越界率（45.33% vs. 60.67%，均 <em>p</em> &lt; 0.001）与行人碰撞率（2.67% vs. 6.67%，<em>p</em> = 0.014）上均显著占优；相比无记忆约束基线，将跨种子成功率标准差压缩超 2 倍、通行时间标准差压缩 5.75 倍（±0.04 s vs. ±0.23 s）。单种子信念消融进一步表明，走廊有界反射与不确定性衰减消除了朴素无界匀速外推在行人折返时引发的 22.0% 碰撞失效。
+    </p>
+  </div>
+
+  <div class="go2-footer">
+    <p class="go2-note">Preprint DOI: 10.5281/zenodo.25041458 · IEEE RA-L Submission 26-8010 (Dec 2026)</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a class="go2-btn" href="https://doi.org/10.5281/zenodo.25041458" target="_blank" rel="noopener noreferrer">
+        Zenodo 预印本 (DOI) ↗
+      </a>
+      <a class="go2-btn" href="https://github.com/clearyzm/mujoco-occlusion-nav" target="_blank" rel="noopener noreferrer">
+        GitHub 基准与 600 局数据 ↗
+      </a>
+      <a class="go2-btn" href="https://orcid.org/0009-0005-3201-7557" target="_blank" rel="noopener noreferrer">
+        ORCID ↗
+      </a>
+    </div>
+  </div>
+</article>
+
   <!-- 延伸载体与 Sim2Real 规划卡（单列全宽，可点击展开详情） -->
   <div class="teaser-grid reveal" style="grid-template-columns:1fr;">
     <div class="teaser-card" role="button" tabindex="0" aria-expanded="false" data-placeholder="ROBOT PRODUCT 02">
@@ -8664,9 +8725,9 @@ body[data-view-mode="classic"] .room3d-root {
         </div>
         <span class="project-badge gold">核心方向</span>
       </div>
-      <h3 class="project-title" data-edit-id="project-embodied-title">具身智能<span class="em">安全视觉导航</span>与三阶段仿真研究</h3>
+      <h3 class="project-title" data-edit-id="project-embodied-title">具身智能<span class="em">安全视觉导航</span>与 IEEE RA-L 在审独立论文</h3>
       <p class="project-desc" data-edit-id="project-embodied-desc">
-        围绕室内轮式送餐机器人在行人临时遮挡下的安全视觉导航，按三步递进推进：① 在本地 RTX 4060 复现 CoRL 2025（GenSafeNav）4 模型 1,000 局并完成 300 局临时遮挡压测（1.5s 遮挡下碰撞率由 2.0% 飙升至 16.0%）；② 开源 MuJoCo 3D 室内餐厅 RGB-D 经典规划原型（v26 交互版，6/6 冻结零碰撞、2,518 帧动作复算零误差）；③ 在 MuJoCo 4.1 上完成跨构型 3D PPO 先导验证（50 局配对消融将最小人机安全距提升 +80.7%），向硕士阶段的 RGB-D + 遮挡时长 + PPO-Lagrangian 轮式防洒控制稳步衔接。
+        围绕室内轮式送餐机器人在行人临时遮挡下的安全与防洒导航，完成四步递进研究并形成独立一作论文（<strong>IEEE RA-L 在审，ID: 26-8010</strong>；Zenodo DOI: 10.5281/zenodo.25041458）：① 复现 CoRL 2025（GenSafeNav）1,000 局并完成 300 局遮挡压测；② 开源 MuJoCo 3D 餐厅 RGB-D 经典规划原型（v26）；③ 完成 MuJoCo 4.1 跨构型 3D PPO 先导验证；④ 构建 MuJoCo 4.1 轮式防洒盲区导航基准（600 局配对评测），提出有界遮挡时长信念与双约束 PPO-Lagrangian，将峰值晃动降低 54.7% 且取得最低行人碰撞率（2.67%，<em>p</em> = 0.014）。
       </p>
       <div class="project-stats">
         <div class="project-stat">
@@ -8678,8 +8739,8 @@ body[data-view-mode="classic"] .room3d-root {
           <span class="project-stat-label">MuJoCo 餐厅原型审计复算</span>
         </div>
         <div class="project-stat">
-          <span class="project-stat-val"><span class="em">+80.7%</span> 安全距</span>
-          <span class="project-stat-label">50 局 3D RL 配对消融 (Go2)</span>
+          <span class="project-stat-val"><span class="em">IEEE RA-L</span> 在审</span>
+          <span class="project-stat-label">独立一作 · 600 局轮式防洒基准</span>
         </div>
       </div>
       <div class="project-stack">
@@ -19764,7 +19825,7 @@ body[data-view-mode="classic"] .room3d-root {
     ['[data-edit-id="embodied-thesis"]', 'Today\'s AI already demonstrates remarkable intelligence, yet still lives mostly inside screens and chat windows; only <span class="accent-mark">Embodied AI can bring it into physical spaces as an everyday partner for households</span>.'],
     ['[data-edit-id="embodied-bridge"]', 'When physical robots outnumber humans several times over, ensuring they coexist safely and naturally in future cities becomes the concrete engineering frontier.'],
     ['[data-edit-id="embodied-research-title"]', 'Safe Visual Navigation for Wheeled Indoor Food-Delivery Robots under Temporary Pedestrian Occlusion'],
-    ['[data-edit-id="embodied-research-desc"]', 'Anchored on real-world dense indoor restaurants—where a <strong>wheeled delivery chassis</strong> with a table-aligned tray demands <strong>low-jerk, anti-spill smooth motion</strong>—my research addresses <strong>safe visual navigation under temporary pedestrian occlusion (POMDP)</strong>. To overcome conservative freezing and sudden collisions when pedestrians disappear behind partitions or crowds, my MPhil research plan integrates <strong>occlusion duration</strong>, <strong>recent visual observations</strong>, and <strong>scene visibility</strong> into <strong>Constrained RL (PPO-Lagrangian)</strong>, aiming to reduce unnecessary waiting time at equivalent safety levels. Below are the three progressive stages built toward this thesis:'],
+    ['[data-edit-id="embodied-research-desc"]', 'Anchored on real-world dense indoor restaurants—where a <strong>wheeled delivery chassis</strong> with a table-aligned tray demands <strong>low-jerk, anti-spill smooth motion</strong>—my research addresses <strong>safe visual navigation under temporary pedestrian occlusion (POMDP)</strong>. To overcome conservative freezing and sudden collisions when pedestrians disappear behind partitions or crowds, my MPhil research plan integrates <strong>occlusion duration</strong>, <strong>recent visual observations</strong>, and <strong>scene visibility</strong> into <strong>Constrained RL (PPO-Lagrangian)</strong>, aiming to reduce unnecessary waiting time at equivalent safety levels. Below are the four progressive stages built toward this thesis, culminating in a sole-author manuscript under review at <strong>IEEE RA-L</strong> (ID: 26-8010):'],
     ['[data-edit-id="sim-results-title"]', 'Step 2: Classical Baseline &amp; Bottleneck Analysis — MuJoCo 3D Restaurant RGB-D Prototype'],
     ['[data-edit-id="sim-results-desc"]', 'Directly addressing the occlusion failure mode from Step 1, I built a <strong>classical perception–planning baseline</strong> for wheeled indoor restaurant delivery in MuJoCo (RGB-D sensing + constant-velocity uncertainty propagation + velocity-space sampling, upgraded to the v26 interactive 3D showcase), complete with frozen D/E ablation, terminal-stopping fix, and a 2,518-frame zero-diff audit. The prototype also exposes the ceiling of hand-crafted heuristics—cutting ID switches (5 → 2) incurs +0.588s waiting time and complex detours still show &lt;0.20m near-misses—motivating the shift to learning-based RL in Step 3.'],
     ['[data-edit-id="stage3-title"]', 'Step 3: Cross-Embodiment 3D RL Pilot — MuJoCo 4.1 Occlusion-Aware Safe Navigation'],
@@ -19773,6 +19834,9 @@ body[data-view-mode="classic"] .room3d-root {
     ['[data-edit-id="stage3-next-note"]', '<strong>Next steps:</strong> Next, I will move back to a wheeled delivery chassis with low-jerk anti-spill motion constraints, replace the 5-ray LiDAR with RGB-D input, add explicit occlusion duration and scene visibility to the state, and switch from scalar penalties to PPO-Lagrangian constraints—testing how to cut unnecessary waiting in denser multi-pedestrian crowds at equal safety before moving toward hardware tests.'],
     ['[data-edit-id="stage3-summary"]', 'Expand PPO Training Curves &amp; Setup'],
     ['[data-edit-id="stage3-limits"]', '<strong>Training setup:</strong> 4-core parallel PPO (200k steps), top-mounted 5-ray LiDAR (±75°), single-pedestrian L-shaped blind corridor; Explained Var reaches 0.997 at convergence.'],
+    ['[data-edit-id="stage4-title"]', 'Step 4: Anti-Spill Wheeled Blind-Corner Benchmark &amp; Dual-Constraint PPO-Lagrangian Paper (Under Review at IEEE RA-L)'],
+    ['[data-edit-id="stage4-desc"]', 'Consolidates Steps 1–3 into the sole-author manuscript <strong><em>Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation</em></strong> (under review at <strong>IEEE Robotics and Automation Letters</strong>, Manuscript ID: <code>26-8010</code>; preprint archived on Zenodo). Built a reproducible MuJoCo 4.1 benchmark pairing a 3-DOF non-holonomic wheeled base, 3D raycast LiDAR, an upstream glass glance window, and a 2D damped-pendulum liquid-slosh oscillator, and proposed a dual-constraint PPO-Lagrangian controller with a 6-D bounded reflective occlusion-duration belief.'],
+    ['[data-edit-id="stage4-note"]', '<strong>600-Rollout Paired Benchmark Takeaways:</strong> Across 3 training seeds × 50 unseen test episodes per method, our controller cuts peak liquid slosh by 54.7% vs. unconstrained PPO (41.37° → 18.73°); significantly outperforms 4-frame stacking on clearance (0.96 m vs. 0.88 m), peak slosh (18.73° vs. 21.64°), spill violations (45.33% vs. 60.67%, all <em>p</em> &lt; 0.001), and pedestrian collisions (2.67% vs. 6.67%, <em>p</em> = 0.014); and cuts cross-seed success-rate and travel-time variance by &gt;2× and 5.75× vs. memoryless constrained RL. A single-seed belief ablation further shows corridor-bounded reflection eliminates the 22.0% collision failure caused by naive unbounded extrapolation when occluded pedestrians reverse direction.'],
     ['[data-edit-id="sim-v10-caption"]', '26.3s log replay · Left: 3D belief &amp; trajectory reconstruction | Right: Raw MuJoCo RGB-D view (Ch.1 Multi-person occlusion 1× · Ch.2 Local detour &amp; terminal stop 2×)'],
     ['[data-edit-id="sim-v10-de-note"]', 'Exploratory cluster bootstrap (3 behavior clusters, 10,000 resamples, seed 931): E − D elapsed time mean +1.075s (95% CI [-0.300, 3.525]), waiting mean +0.588s (95% CI [0.000, 0.993]). Under identical RGB-D perception and velocity sampling, Method E reduces ID switches at a modest wait-time cost; findings are scoped to this controlled prototype.'],
     ['[data-edit-id="sim-v10-pilot-note"]', 'Independent 8-person scene (7 static background actors + 1 main dynamic actor, A* static route &amp; wheel-speed feedback): before the fix, all three seed-850 cases timed out at 40.05s. Adding low-speed approach candidates (0.03 / 0.06 / 0.10 m/s) and stop-deceleration prediction—without relaxing the 0.12 risk threshold or &lt;0.12m, &lt;0.04m/s (0.45s) stop criteria—resolved 6/6 cases. Each episode still records 1 near-miss (&lt;0.20m), exposing the manual-tuning ceiling of heuristics and motivating the RL transition in Stage 03 below.'],
@@ -19816,8 +19880,8 @@ body[data-view-mode="classic"] .room3d-root {
     ['[data-edit-id="exp-practice-points"]', '<li><strong>Field Research &amp; Analysis:</strong> Designed community surveys covering <span class="num">50+</span> interviews and <span class="num">200+</span> questionnaires (<span class="num">90%</span> valid rate), co-authoring an Excel-backed community development report.</li>'],
     ['[data-edit-id="projects-title"]', 'Selected Work &amp; <span class="accent">Research</span>.'],
     ['[data-edit-id="projects-intro"]', 'Spanning embodied AI safe visual navigation, DRL traffic control, enterprise AI delivery, and an independent full-stack site—tested against real scenarios and metrics.'],
-    ['[data-edit-id="project-embodied-title"]', 'Embodied AI <span class="em">Safe Visual Navigation</span> (3-Stage Study)'],
-    ['[data-edit-id="project-embodied-desc"]', 'Three-stage research toward safe visual navigation for wheeled indoor food-delivery robots under temporary occlusion: (1) CoRL 2025 (GenSafeNav) 1,000-ep official repro + 300-ep stress tests (collisions jump 2.0% → 16.0% under 1.5s occlusion); (2) open-source MuJoCo 3D restaurant RGB-D classical baseline (v26 interactive showcase, 6/6 zero-collision frozen tests, 2,518-frame zero-diff audit); and (3) MuJoCo 4.1 cross-embodiment 3D PPO pilot on Unitree Go2 (+80.7% min clearance across 50 paired seeds), bridging into MPhil wheeled RGB-D + occlusion-duration + PPO-Lagrangian work.'],
+    ['[data-edit-id="project-embodied-title"]', 'Embodied AI <span class="em">Safe Visual Navigation</span> &amp; IEEE RA-L Manuscript'],
+    ['[data-edit-id="project-embodied-desc"]', 'Four-stage research on occlusion-aware safe &amp; anti-spill navigation for wheeled delivery robots, culminating in a sole-author manuscript (<strong>Under Review at IEEE RA-L, ID: 26-8010</strong>; Zenodo DOI: 10.5281/zenodo.25041458): (1) CoRL 2025 GenSafeNav 1,300-ep repro &amp; occlusion stress test; (2) MuJoCo 3D restaurant RGB-D classical baseline (v26); (3) MuJoCo 4.1 cross-embodiment 3D PPO pilot; and (4) MuJoCo 4.1 600-rollout anti-spill wheeled benchmark with bounded occlusion-duration belief + dual PPO-Lagrangian (54.7% peak slosh reduction, lowest 2.67% pedestrian collision rate, <em>p</em> = 0.014).'],
     ['[data-edit-id="project-traffic-title"]', 'Intelligent <span class="em">Traffic Signal Control</span> System'],
     ['[data-edit-id="project-traffic-desc"]', 'National Innovation Program project combining YOLOv8/OpenCV perception, gated LSTM-Transformer forecasting, and DDQN with hard safety constraints—reducing average vehicle delay by 18% in VISSIM simulation, with 1 registered software copyright.'],
     ['[data-edit-id="project-audit-title"]', 'Audit Evidence Integrity under <span class="em">Indirect Prompt Injection</span>'],
