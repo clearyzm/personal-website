@@ -7203,6 +7203,212 @@ body[data-view-mode="classic"] .room3d-root {
   transform: translateY(-2px);
 }
 
+
+/* === Research Arc & Prominent Next Phase Roadmap (Final Polish) === */
+
+.ral-fig-wrap {
+  margin: 1rem 0 1.1rem;
+  padding: 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(26, 25, 23, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+.ral-fig-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.ral-fig-caption {
+  margin-top: 8px;
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: #57534e;
+  text-align: center;
+}
+[data-theme="dark"] .ral-fig-wrap {
+  background: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.research-arc-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line, rgba(26, 25, 23, 0.1));
+}
+.research-arc-step {
+  position: relative;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--line, rgba(26, 25, 23, 0.1));
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.research-arc-step.is-current {
+  border-color: rgba(29, 78, 216, 0.35);
+  background: rgba(29, 78, 216, 0.045);
+}
+.research-arc-num {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent, #1d4ed8);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.research-arc-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink, #1a1917);
+  margin-bottom: 5px;
+}
+.research-arc-desc {
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: var(--ink-muted, #57534e);
+  margin: 0;
+}
+.prior-evo-divider {
+  margin: 2.1rem 0 1.25rem;
+  padding: 0 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+}
+.prior-evo-kicker {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent, #1d4ed8);
+  font-weight: 600;
+}
+.prior-evo-heading {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink, #1a1917);
+  margin: 4px 0 0;
+}
+.prior-evo-sub {
+  font-size: 0.88rem;
+  color: var(--ink-muted, #57534e);
+  margin: 0;
+  max-width: 640px;
+}
+.sim2real-roadmap-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 28px 30px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(239, 244, 255, 0.88) 100%);
+  border: 1.5px solid rgba(29, 78, 216, 0.28);
+  box-shadow: 0 10px 30px rgba(29, 78, 216, 0.06);
+  margin-top: 1.5rem;
+}
+.sim2real-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.sim2real-kicker {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent, #1d4ed8);
+  font-weight: 700;
+}
+.sim2real-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--accent, #1d4ed8);
+}
+.sim2real-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--ink, #1a1917);
+  margin: 4px 0 8px;
+  line-height: 1.38;
+}
+.sim2real-lead {
+  font-size: 0.93rem;
+  line-height: 1.72;
+  color: var(--ink-muted, #44403c);
+  margin: 0 0 1.2rem;
+}
+.sim2real-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.sim2real-step {
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(29, 78, 216, 0.15);
+}
+.sim2real-step-num {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent, #1d4ed8);
+  margin-bottom: 5px;
+}
+.sim2real-step-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink, #1a1917);
+  margin-bottom: 6px;
+}
+.sim2real-step-desc {
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: var(--ink-muted, #57534e);
+  margin: 0;
+}
+[data-theme="dark"] .research-arc-step {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+[data-theme="dark"] .research-arc-step.is-current {
+  background: rgba(96, 165, 250, 0.1);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+[data-theme="dark"] .sim2real-roadmap-card {
+  background: linear-gradient(135deg, rgba(24, 28, 38, 0.92) 0%, rgba(28, 38, 62, 0.88) 100%);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+[data-theme="dark"] .sim2real-step {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+@media (max-width: 820px) {
+  .research-arc-strip, .sim2real-grid {
+    grid-template-columns: 1fr;
+  }
+  .sim2real-roadmap-card {
+    padding: 22px 20px;
+  }
+}
+
 </style>
 </head>
 <body data-view-mode="room3d">
@@ -7593,6 +7799,10 @@ body[data-view-mode="classic"] .room3d-root {
             <span class="spec-val"><span class="count-up" data-target="7" data-decimals="0">7</span> / 94（TOP <span class="count-up" data-target="7.4" data-decimals="1">7.4</span>%）</span>
           </div>
           <div class="spec-row">
+            <span class="spec-key">论文</span>
+            <span class="spec-val"><a href="#ral-antispill-paper" style="color:var(--accent);font-weight:600;text-decoration:none;">IEEE RA-L 在审（独立一作）</a></span>
+          </div>
+          <div class="spec-row">
             <span class="spec-key">语言</span>
             <span class="spec-val">CET-6 · IELTS 6.0</span>
           </div>
@@ -7646,7 +7856,7 @@ body[data-view-mode="classic"] .room3d-root {
     </div>
     <h3 class="research-focus-title" data-edit-id="embodied-research-title">室内轮式送餐机器人在行人临时遮挡下的安全视觉导航</h3>
     <p class="research-focus-desc" data-edit-id="embodied-research-desc">
-      面向高密度室内餐厅的真实配送场景（如出餐托盘对齐桌面、需兼顾<strong>防洒与低加加速度平顺控制</strong>的轮式送餐载体），我聚焦于<strong>部分可观测（POMDP）行人临时遮挡下的安全视觉导航</strong>。针对现有安全导航方法在行人短暂被隔断或人群遮挡后易出现保守停滞或突发碰撞的问题，我的核心研究设想是在<strong>约束强化学习（Constrained RL / PPO-Lagrangian）</strong>框架中显式引入<strong>遮挡时长</strong>、<strong>近期视觉观测</strong>与<strong>场景可见度</strong>，力争在同等安全底线下显著压缩不必要的等待时间。围绕这一硕士研究计划，我已按“<strong>问题诊断 → 经典规划基线与瓶颈剖析 → 3D 跨构型 RL 先导验证 → 轮式防洒双约束强化学习独立论文（IEEE RA-L 在审）</strong>”完成以下四步递进研究：
+      面向高密度室内餐厅的真实配送场景（如出餐托盘对齐桌面、需兼顾<strong>防洒与低加加速度平顺控制</strong>的轮式送餐载体），我长期聚焦于<strong>部分可观测（POMDP）行人临时遮挡下的安全视觉导航</strong>。针对现有方法在行人短暂被隔断或人群遮挡后易出现保守停滞或突发碰撞的问题，我的核心思路是在<strong>约束强化学习（Constrained RL / PPO-Lagrangian）</strong>框架中显式引入<strong>遮挡时长</strong>、<strong>近期视觉观测</strong>与<strong>场景可见度</strong>，在同等安全底线下显著压缩不必要的等待时间。目前这项探索正沿着一条连续的主线推进：已先在可控仿真中跑通最小算法闭环并形成独立论文（IEEE RA-L 在审），接下来将继续向真实视觉感知、密集人群拓扑与轮式样机 Sim2Real 演进。
     </p>
     <div class="focus-pills">
       <span class="focus-pill">遮挡时长建模</span>
@@ -7656,7 +7866,102 @@ body[data-view-mode="classic"] .room3d-root {
       <span class="focus-pill">防洒平顺控制</span>
       <span class="focus-pill">轮式送餐机器人</span>
     </div>
+    <div class="research-arc-strip" aria-label="研究演进主线">
+      <div class="research-arc-step is-current">
+        <div class="research-arc-num">PHASE 01 · CURRENT MILESTONE</div>
+        <div class="research-arc-title" data-edit-id="arc-1-title">核心算法闭环与在审论文</div>
+        <p class="research-arc-desc" data-edit-id="arc-1-desc">已构建 600 局防洒盲区基准并完成双约束 PPO-Lagrangian 独立论文（IEEE RA-L 在审），正持续结合审稿反馈打磨。</p>
+      </div>
+      <div class="research-arc-step">
+        <div class="research-arc-num">PHASE 02 · CONTINUATION</div>
+        <div class="research-arc-title" data-edit-id="arc-2-title">真实视觉感知与复杂场景深化</div>
+        <p class="research-arc-desc" data-edit-id="arc-2-desc">从几何射线可见度迈向带噪声的 RGB-D 视觉前端，拓展至多行人密集交叉口与序列/安全层基线对比。</p>
+      </div>
+      <div class="research-arc-step">
+        <div class="research-arc-num">PHASE 03 · FROM SIM TO REAL</div>
+        <div class="research-arc-title" data-edit-id="arc-3-title">轮式载体探索与 Sim2Real 验证</div>
+        <p class="research-arc-desc" data-edit-id="arc-3-desc">围绕桌面齐平出餐与防洒平顺运动推进轮式样机探索，结合域随机化走向真实室内空间验证。</p>
+      </div>
+    </div>
   </article>
+
+
+<article class="embodied-card go2-showcase-card reveal" id="ral-antispill-paper">
+  <div class="research-focus-head">
+    <div class="editorial-kicker" style="margin-bottom: 0;">CURRENT MILESTONE · SOLE-AUTHOR MANUSCRIPT · IEEE RA-L (UNDER REVIEW, ID: 26-8010)</div>
+    <span class="go2-badge accent">IEEE RA-L Under Review · 600 Rollouts</span>
+  </div>
+
+  <h3 class="research-focus-title" data-edit-id="stage4-title" style="margin-top: 10px;">
+    核心成果：轮式防洒盲区导航基准与双约束 PPO-Lagrangian 独立论文（IEEE RA-L 在审）
+  </h3>
+  <p class="research-focus-desc" data-edit-id="stage4-desc">
+    将前置问题诊断、经典基线剖析与跨构型先导收束为独立一作论文 <strong><em>Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation</em></strong>（已投稿 <strong>IEEE Robotics and Automation Letters</strong>，Manuscript ID: <code>26-8010</code>，预印本归档于 Zenodo）。在 MuJoCo 4.1 中构建了包含 3-DOF 非完整轮式底盘、3D 射线 LiDAR、上游玻璃瞥视窗与二维阻尼摆液体晃动模型的盲区送餐基准，提出结合 6 维有界反射遮挡时长信念与指数衰减可见度置信度的双约束 PPO-Lagrangian 控制器。
+  </p>
+
+  <div class="go2-badge-row">
+    <span class="go2-badge accent">Sole Author · Zimo Yang</span>
+    <span class="go2-badge">IEEE RA-L Under Review (26-8010)</span>
+    <span class="go2-badge">Zenodo DOI: 10.5281/zenodo.25041458</span>
+    <span class="go2-badge">MuJoCo 4.1 · 3 Seeds × 50 Eval × 4 Methods</span>
+  </div>
+
+  <figure class="ral-fig-wrap">
+    <img src="./media/ral_method_overview.png" alt="Occlusion-Duration-Aware Constrained RL System Overview" loading="lazy" />
+    <figcaption class="ral-fig-caption" data-edit-id="stage4-fig-caption">系统闭环架构：MuJoCo 4.1 轮式防洒盲区基准 → 6 维有界反射遮挡时长信念 → 双乘子 PPO-Lagrangian 约束策略 → 平滑差速控制（20 Hz 闭环）</figcaption>
+  </figure>
+
+  <div class="go2-kpi-grid">
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">行人碰撞率 (600 局配对)</div>
+      <div class="go2-kpi-val highlight">2.67% (p = 0.014)</div>
+    </div>
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">峰值液体晃动角</div>
+      <div class="go2-kpi-val highlight">18.73° (-54.7%)</div>
+    </div>
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">防洒越界率 (&gt;18°)</div>
+      <div class="go2-kpi-val">45.33% (p &lt; 0.001)</div>
+    </div>
+    <div class="go2-kpi">
+      <div class="go2-kpi-label">跨种子成功率波动</div>
+      <div class="go2-kpi-val">±5.03% (降 &gt;2×)</div>
+    </div>
+  </div>
+
+  <div class="go2-tech-note">
+    <p data-edit-id="stage4-note">
+      <strong>600 局配对评测核心结论：</strong>在 3 个独立训练种子 × 50 个未见测试场景的配对评估中，本方法相比无约束 PPO 将峰值液体晃动降低 54.7%（41.37° → 18.73°）；相比 4 帧观测堆叠基线，在最小行人安全距（0.96 m vs. 0.88 m）、峰值晃动（18.73° vs. 21.64°）、防洒越界率（45.33% vs. 60.67%，均 <em>p</em> &lt; 0.001）与行人碰撞率（2.67% vs. 6.67%，<em>p</em> = 0.014）上均显著占优；相比无记忆约束基线，将跨种子成功率标准差压缩超 2 倍、通行时间标准差压缩 5.75 倍（±0.04 s vs. ±0.23 s）。单种子信念消融进一步表明，走廊有界反射与不确定性衰减消除了朴素无界匀速外推在行人折返时引发的 22.0% 碰撞失效。
+    </p>
+    <p data-edit-id="stage4-ongoing" style="margin-top:8px;">
+      <strong>当前边界与持续优化：</strong>这篇在审论文是整条研究主线的第一阶段闭环，目前基于几何射线可见度、单走廊拓扑与二维阻尼摆晃动模型完成验证；后续会结合审稿反馈补充端到端序列记忆与安全层基线对比，并自然衔接至真实 RGB-D 视觉前端与多行人复杂场景实验。
+    </p>
+  </div>
+
+  <div class="go2-footer">
+    <p class="go2-note">Preprint DOI: 10.5281/zenodo.25041458 · IEEE RA-L Submission 26-8010 (Dec 2026)</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a class="go2-btn" href="https://doi.org/10.5281/zenodo.25041458" target="_blank" rel="noopener noreferrer">
+        Zenodo 预印本 (DOI) ↗
+      </a>
+      <a class="go2-btn" href="https://github.com/clearyzm/mujoco-occlusion-nav" target="_blank" rel="noopener noreferrer">
+        GitHub 基准与 600 局数据 ↗
+      </a>
+      <a class="go2-btn" href="https://orcid.org/0009-0005-3201-7557" target="_blank" rel="noopener noreferrer">
+        ORCID ↗
+      </a>
+    </div>
+  </div>
+</article>
+
+  <div class="prior-evo-divider reveal">
+    <div>
+      <div class="prior-evo-kicker">PRIOR EVOLUTION · 如何走到这篇论文</div>
+      <h3 class="prior-evo-heading" data-edit-id="prior-evo-title">前置三步演进：从失效诊断、经典基线到跨构型 RL 先导</h3>
+    </div>
+    <p class="prior-evo-sub" data-edit-id="prior-evo-sub">在收束为上方独立论文之前，这项研究沿着“压测暴露遮挡失效 → 3D 餐厅经典规划解剖瓶颈 → 跨构型 3D RL 验证可行性”三步逐步推进。</p>
+  </div>
 
   <!-- STAGE 01：问题验证 — CoRL 2025 官方基线复现与临时遮挡压力测试（1,300 局 RTX 4060 实测） -->
   <article class="embodied-card sim-showcase-card reveal" id="corl-stress-showcase">
@@ -7709,7 +8014,7 @@ body[data-view-mode="classic"] .room3d-root {
   </article>
 
   <!-- 概念交互演示（默认折叠收拢，避免抢占上方真实研究实验的视觉焦点） -->
-  <div class="concept-sim-accordion reveal" style="margin-top:0;margin-bottom:1.5rem;" id="conceptSimAccordion">
+  <div class="concept-sim-accordion" style="display:none;" aria-hidden="true" id="conceptSimAccordion">
     <div class="concept-sim-bar">
       <div class="concept-sim-meta">
         <span class="concept-sim-kicker">CONCEPT DEMO · 2D 交互演示</span>
@@ -8226,7 +8531,7 @@ body[data-view-mode="classic"] .room3d-root {
       <strong>关于 Go2 滑行运动的说明：</strong>视频里 Go2 是平顺滑动而不是抬腿走路，因为这一步只训练高层平面速度策略 (v, ω)，底层直接用基座速度与姿态稳定器跟踪，12 个腿部关节保持默认站立阻尼，没有再叠加四足步态控制。这样做是为了在普通 4 核 CPU 上把实验聚焦在避障决策本身，避免步态控制干扰训练；实际送餐目标依然是轮式底盘，这套平面速度接口可以直接复用。
     </p>
     <p data-edit-id="stage3-next-note">
-      <strong>下一步推进方向：</strong>后面会切回轮式送餐底盘，加入防洒相关的加速度/加加速度平滑约束；感知和算法上会把 5 线激光雷达换成 RGB-D 视觉输入，在状态里显式加入遮挡时长与场景可见度，并将标量风险惩罚改造成 PPO-Lagrangian 约束优化，在多行人密集场景下验证怎么在保证安全的前提下减少不必要等待，再逐步推进样机与真机测试。
+      <strong>与上方论文的衔接：</strong>这一步的跨构型先导验证了遮挡感知 RL 的可行性，也直接推动了上方独立论文的完成——正式切回轮式送餐底盘、引入液体晃动动力学与双约束 PPO-Lagrangian，并显式建模 6 维有界反射遮挡时长信念。
     </p>
   </div>
 
@@ -8262,90 +8567,36 @@ body[data-view-mode="classic"] .room3d-root {
     io.observe(v);
   })();
 </script>
-<article class="embodied-card go2-showcase-card reveal" id="ral-antispill-paper">
-  <div class="research-focus-head">
-    <div class="editorial-kicker" style="margin-bottom: 0;">STAGE 04 · SOLE-AUTHOR MANUSCRIPT · IEEE RA-L (UNDER REVIEW, ID: 26-8010)</div>
-    <span class="go2-badge accent">IEEE RA-L Under Review · 600 Rollouts</span>
-  </div>
 
-  <h3 class="research-focus-title" data-edit-id="stage4-title" style="margin-top: 10px;">
-    第四步：轮式防洒盲区导航基准与双约束 PPO-Lagrangian 独立论文（IEEE RA-L 在审）
-  </h3>
-  <p class="research-focus-desc" data-edit-id="stage4-desc">
-    将前三个阶段的研究收束为独立一作论文 <strong><em>Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation</em></strong>（已投稿 <strong>IEEE Robotics and Automation Letters</strong>，Manuscript ID: <code>26-8010</code>，预印本归档于 Zenodo）。在 MuJoCo 4.1 中构建了包含 3-DOF 非完整轮式底盘、3D 射线 LiDAR、上游玻璃瞥视窗与二维阻尼摆液体晃动模型的盲区送餐基准，提出结合 6 维有界反射遮挡时长信念与指数衰减可见度置信度的双约束 PPO-Lagrangian 控制器。
-  </p>
 
-  <div class="go2-badge-row">
-    <span class="go2-badge accent">Sole Author · Zimo Yang</span>
-    <span class="go2-badge">IEEE RA-L Under Review (26-8010)</span>
-    <span class="go2-badge">Zenodo DOI: 10.5281/zenodo.25041458</span>
-    <span class="go2-badge">MuJoCo 4.1 · 3 Seeds × 50 Eval × 4 Methods</span>
-  </div>
-
-  <div class="go2-kpi-grid">
-    <div class="go2-kpi">
-      <div class="go2-kpi-label">行人碰撞率 (600 局配对)</div>
-      <div class="go2-kpi-val highlight">2.67% (p = 0.014)</div>
+  <!-- 下一阶段演进：从仿真走向真实物理空间（高亮常驻展示） -->
+  <article class="sim2real-roadmap-card reveal" id="sim2real-roadmap">
+    <div class="sim2real-head">
+      <span class="sim2real-kicker">FROM SIM TO REAL · CONTINUOUS RESEARCH ROADMAP</span>
+      <span class="sim2real-pill">NEXT PHASE · ONGOING</span>
     </div>
-    <div class="go2-kpi">
-      <div class="go2-kpi-label">峰值液体晃动角</div>
-      <div class="go2-kpi-val highlight">18.73° (-54.7%)</div>
-    </div>
-    <div class="go2-kpi">
-      <div class="go2-kpi-label">防洒越界率 (&gt;18°)</div>
-      <div class="go2-kpi-val">45.33% (p &lt; 0.001)</div>
-    </div>
-    <div class="go2-kpi">
-      <div class="go2-kpi-label">跨种子成功率波动</div>
-      <div class="go2-kpi-val">±5.03% (降 &gt;2×)</div>
-    </div>
-  </div>
-
-  <div class="go2-tech-note">
-    <p data-edit-id="stage4-note">
-      <strong>600 局配对评测核心结论：</strong>在 3 个独立训练种子 × 50 个未见测试场景的配对评估中，本方法相比无约束 PPO 将峰值液体晃动降低 54.7%（41.37° → 18.73°）；相比 4 帧观测堆叠基线，在最小行人安全距（0.96 m vs. 0.88 m）、峰值晃动（18.73° vs. 21.64°）、防洒越界率（45.33% vs. 60.67%，均 <em>p</em> &lt; 0.001）与行人碰撞率（2.67% vs. 6.67%，<em>p</em> = 0.014）上均显著占优；相比无记忆约束基线，将跨种子成功率标准差压缩超 2 倍、通行时间标准差压缩 5.75 倍（±0.04 s vs. ±0.23 s）。单种子信念消融进一步表明，走廊有界反射与不确定性衰减消除了朴素无界匀速外推在行人折返时引发的 22.0% 碰撞失效。
+    <h3 class="sim2real-title" data-edit-id="teaser-product-title">从仿真走向真实物理空间：感知深化、载体探索与 Sim2Real 演进</h3>
+    <p class="sim2real-lead" data-edit-id="teaser-product-desc">
+      目前的在审论文完成了可控仿真里的第一阶段闭环，但离真正可靠地走进日常物理空间还有几道硬核鸿沟。接下来我将围绕感知鲁棒性、复杂人群交互与轮式真机形态，把这条研究线继续往下推进：
     </p>
-  </div>
-
-  <div class="go2-footer">
-    <p class="go2-note">Preprint DOI: 10.5281/zenodo.25041458 · IEEE RA-L Submission 26-8010 (Dec 2026)</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;">
-      <a class="go2-btn" href="https://doi.org/10.5281/zenodo.25041458" target="_blank" rel="noopener noreferrer">
-        Zenodo 预印本 (DOI) ↗
-      </a>
-      <a class="go2-btn" href="https://github.com/clearyzm/mujoco-occlusion-nav" target="_blank" rel="noopener noreferrer">
-        GitHub 基准与 600 局数据 ↗
-      </a>
-      <a class="go2-btn" href="https://orcid.org/0009-0005-3201-7557" target="_blank" rel="noopener noreferrer">
-        ORCID ↗
-      </a>
-    </div>
-  </div>
-</article>
-
-  <!-- 延伸载体与 Sim2Real 规划卡（单列全宽，可点击展开详情） -->
-  <div class="teaser-grid reveal" style="grid-template-columns:1fr;">
-    <div class="teaser-card" role="button" tabindex="0" aria-expanded="false" data-placeholder="ROBOT PRODUCT 02">
-      <div>
-        <div class="teaser-top">
-          <span class="teaser-code">FROM SIM TO REAL · WHEELED DELIVERY &amp; PRODUCT ROADMAP</span>
-          <span class="teaser-status">NEXT PHASE</span>
-        </div>
-        <h3 class="teaser-title" data-edit-id="teaser-product-title">从仿真到现实：轮式送餐载体探索与 Sim2Real 验证规划</h3>
-        <p class="teaser-desc" data-edit-id="teaser-product-desc">
-          围绕室内餐厅桌面齐平出餐与防洒平顺运动需求，探索更适配真实场景的轮式送餐载体形态，并在未来研究生科研与产学研转化阶段推进 Sim2Real 真机验证。
-        </p>
-        <div class="teaser-expand-body" hidden style="margin-top:0.85rem;padding-top:0.85rem;border-top:1px dashed var(--line-strong, rgba(0,0,0,0.12));font-size:0.9rem;line-height:1.72;color:var(--text-muted, #4A453B);">
-          <p data-edit-id="teaser-product-detail" style="margin:0;">
-            目前我仍在持续探索室内餐厅送餐机器人的<strong>轮式载体形态</strong>（重点考量出餐托盘与桌面齐平、液体防洒低加加速度约束以及窄通道人机安全边界）。现阶段先依托 MuJoCo 高保真仿真闭环验证遮挡感知安全导航算法，下一步计划在未来的<strong>研究生科研与产学研转化（科研创业）阶段</strong>，完成轮式样机选型搭建与 <strong>Sim2Real 从仿真到现实的真机验证</strong>，推动安全导航算法真正落地到日常服务空间。
-          </p>
-        </div>
+    <div class="sim2real-grid">
+      <div class="sim2real-step">
+        <div class="sim2real-step-num">01 / PERCEPTION</div>
+        <div class="sim2real-step-title" data-edit-id="s2r-1-title">真实 RGB-D 视觉遮挡估计</div>
+        <p class="sim2real-step-desc" data-edit-id="s2r-1-desc">用轻量化视觉检测与跟踪前端替代几何射线可见度真值，系统检验深度噪声、漏检与目标重识别切换下，6 维遮挡时长信念的鲁棒性。</p>
       </div>
-      <div class="teaser-foot"><span class="teaser-foot-label">点击展开载体探索与 Sim2Real 规划说明</span><span class="teaser-foot-arrow">▾</span></div>
+      <div class="sim2real-step">
+        <div class="sim2real-step-num">02 / COMPLEXITY</div>
+        <div class="sim2real-step-title" data-edit-id="s2r-2-title">密集人群与多拓扑餐厅场景</div>
+        <p class="sim2real-step-desc" data-edit-id="s2r-2-desc">将单走廊基准拓展至多行人双向交汇、餐桌与动态遮挡叠加的复杂室内布局，并补充端到端序列记忆（GRU）与安全层（CBF-QP）基线对比。</p>
+      </div>
+      <div class="sim2real-step">
+        <div class="sim2real-step-num">03 / HARDWARE &amp; SIM2REAL</div>
+        <div class="sim2real-step-title" data-edit-id="s2r-3-title">轮式送餐载体与 Sim2Real 验证</div>
+        <p class="sim2real-step-desc" data-edit-id="s2r-3-desc">围绕桌面齐平出餐与防洒平顺运动需求推进轮式样机选型，结合域随机化与实测 IMU 晃动校准，逐步完成从仿真到真机的闭环验证。</p>
+      </div>
     </div>
-
-  </div>
-
+  </article>
 
 </section>
 
@@ -8425,14 +8676,17 @@ body[data-view-mode="classic"] .room3d-root {
       <p data-edit-id="about-ai-start">
         2023 年进入大学，刚好赶上 <span class="em">AI 时代</span> 的开端。那段时间看 ChatGPT、Claude、Cursor 一个一个冒出来，我隐约觉得 —— 自己正好站在一条新的河边，不下水有点可惜。
       </p>
+      <p data-edit-id="about-explorer">
+        如果要给自己找一个底色，我大概是一个 <span class="em">Explorer（探索者）</span> —— 对未知的知识、陌生的城市、不同的文化和行业运转方式，总保持着一份藏不住的好奇。所以这几年我特意走进过<span class="mark">制造业、互联网公司与央国企一线</span>，在项目经理实习生的位置上近距离看清真实产业是怎么转起来的；也在跨学科的交叉口不断试水，从 <strong>AI + 交通</strong>、<strong>AI + 金融</strong>、<strong>AI + 教育</strong>到 <strong>AI + 自媒体</strong>，每一次跨界都在帮我拼出更立体的世界地图。
+      </p>
       <p data-edit-id="about-embodied">
-        从智能交通信号控制，到企业内部 AI 运营平台与央企 AI 巡检落地，一路做下来我越来越笃定——<span class="mark">比起停留在屏幕里的对话，我更想参与把 AI 真正带进物理空间、做成千家万户都能放心使用的服务机器人产品。</span>
+        一路探索下来，最让我越走越笃定的方向是<span class="em">具身智能</span>。站在更大的时代视角看，全球科技界与产业界正逐渐形成共识：AI 的下一程不只是停留在屏幕里的数字智能，而是走向真实物理世界；面对人口结构变化、人力成本攀升与社会对高质量服务的持续需求，具身智能也被普遍视作重塑未来生产力与日常生活方式的关键浪潮。<span class="mark">当时代的浪潮与自己的好奇心交汇，我更想亲身参与其中，把 AI 真正带进物理空间，做成千家万户都能放心使用的服务机器人产品。</span>
       </p>
       <p data-edit-id="about-current">
-        现在在深圳一边在北斗院推动 AI 落地一线业务，一边探索服务机器人产品与人机安全共存的视觉导航问题。
+        现在在深圳，一边在北斗院推动 AI 视觉落地央企一线，一边打磨室内送餐机器人的安全视觉导航研究。
       </p>
       <p data-edit-id="about-ending">
-        我还在路上 —— <span class="em">步履不停，每天都在向前。</span>
+        作为一名探索者，我还在路上 —— <span class="em">向外丈量世界的边界，也向内探索自己的可能，步履不停。</span>
       </p>
     </div>
 
@@ -8478,13 +8732,14 @@ body[data-view-mode="classic"] .room3d-root {
           </div>
           <div class="skill-tags">
             <span class="skill-tag"><span class="skill-dot dot-blue" aria-hidden="true"></span>MuJoCo / MjSpec</span>
-            <span class="skill-tag"><span class="skill-dot dot-blue" aria-hidden="true"></span>Safe RL / PPO</span>
+            <span class="skill-tag"><span class="skill-dot dot-blue" aria-hidden="true"></span>Constrained RL / PPO-Lagrangian</span>
             <span class="skill-tag"><span class="skill-dot dot-blue" aria-hidden="true"></span>PyTorch / Gymnasium</span>
             <span class="skill-tag"><span class="skill-dot dot-blue" aria-hidden="true"></span>Stable-Baselines3</span>
             <span class="skill-tag"><span class="skill-dot dot-blue" aria-hidden="true"></span>RGB-D / YOLOv8 / OpenCV</span>
             <span class="skill-tag"><span class="skill-dot dot-blue" aria-hidden="true"></span>LSTM / Transformer</span>
             <span class="skill-tag"><span class="skill-dot dot-blue" aria-hidden="true"></span>LLM / RAG</span>
             <span class="skill-tag"><span class="skill-dot dot-blue" aria-hidden="true"></span>多模态 Agent</span>
+            <span class="skill-tag"><span class="skill-dot dot-blue" aria-hidden="true"></span>统计检验与基准评估</span>
           </div>
         </div>
 
@@ -8499,7 +8754,7 @@ body[data-view-mode="classic"] .room3d-root {
             <span class="skill-tag"><span class="skill-dot dot-terracotta" aria-hidden="true"></span>项目推进</span>
             <span class="skill-tag"><span class="skill-dot dot-terracotta" aria-hidden="true"></span>交付验收</span>
             <span class="skill-tag"><span class="skill-dot dot-terracotta" aria-hidden="true"></span>SOP 沉淀</span>
-            <span class="skill-tag"><span class="skill-dot dot-terracotta" aria-hidden="true"></span>人工审核边界</span>
+            <span class="skill-tag"><span class="skill-dot dot-terracotta" aria-hidden="true"></span>人机协同与审核边界</span>
           </div>
         </div>
 
@@ -8519,6 +8774,9 @@ body[data-view-mode="classic"] .room3d-root {
             <span class="skill-tag"><span class="skill-dot dot-sage" aria-hidden="true"></span>HTML/CSS/JS</span>
             <span class="skill-tag"><span class="skill-dot dot-sage" aria-hidden="true"></span>Figma</span>
             <span class="skill-tag"><span class="skill-dot dot-sage" aria-hidden="true"></span>Docker</span>
+            <span class="skill-tag"><span class="skill-dot dot-sage" aria-hidden="true"></span>LaTeX</span>
+            <span class="skill-tag"><span class="skill-dot dot-sage" aria-hidden="true"></span>Git / GitHub</span>
+            <span class="skill-tag"><span class="skill-dot dot-sage" aria-hidden="true"></span>Django</span>
           </div>
         </div>
       </div>
@@ -9529,7 +9787,7 @@ body[data-view-mode="classic"] .room3d-root {
     );
   }
 
-  // 6. 元素滚动渐显 (.reveal -> .visible)
+  // 6. 元素滚动渐显 (.reveal -> .visible)：单向温柔重置（仅滚出屏幕下方时重置，上翻不闪）+ 3D 切入重播
   function bindScrollReveal() {
     const items = document.querySelectorAll('.reveal');
     if (!items.length) return;
@@ -9541,17 +9799,46 @@ body[data-view-mode="classic"] .room3d-root {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (document.body.getAttribute('data-view-mode') === 'room3d') return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
+          } else if (entry.boundingClientRect.top > window.innerHeight) {
+            entry.target.classList.remove('visible');
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     );
 
     items.forEach((el) => observer.observe(el));
+
+    window.__replayClassicReveals = function () {
+      const nodes = document.querySelectorAll('.reveal, .about-sentence');
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const inView = [];
+      nodes.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top >= -40) {
+          el.classList.remove('visible');
+          if (rect.top < vh - 20 && rect.bottom > 20) {
+            inView.push(el);
+          }
+        } else {
+          el.classList.add('visible');
+        }
+      });
+      void document.body.offsetHeight;
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          inView.forEach((el, idx) => {
+            window.setTimeout(() => {
+              el.classList.add('visible');
+            }, Math.min(idx * 45, 260));
+          });
+        });
+      });
+    };
   }
 
   // 7. Hero 中英循环打字机动画（「真实世界」↔「the Real World」）
@@ -9671,14 +9958,16 @@ body[data-view-mode="classic"] .room3d-root {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (document.body.getAttribute('data-view-mode') === 'room3d') return;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
+          } else if (entry.boundingClientRect.top > window.innerHeight) {
+            entry.target.classList.remove('visible');
           }
         });
       },
-      { threshold: 0.25, rootMargin: '0px 0px -6% 0px' }
+      { threshold: 0.2, rootMargin: '0px 0px -5% 0px' }
     );
 
     sentenceNodes.forEach((node) => observer.observe(node));
@@ -12356,6 +12645,11 @@ body[data-view-mode="classic"] .room3d-root {
 
     if (skipAnim) {
       applyViewModeImmediate(nextMode, options);
+      if (nextMode === 'classic' && typeof window.__replayClassicReveals === 'function') {
+        window.requestAnimationFrame(function () {
+          window.__replayClassicReveals();
+        });
+      }
       return;
     }
     if (isViewTransitioning) return;
@@ -12375,6 +12669,9 @@ body[data-view-mode="classic"] .room3d-root {
       window.setTimeout(function () {
         loaderEl.classList.add('hidden');
         loaderEl.setAttribute('aria-hidden', 'true');
+        if (nextMode === 'classic' && typeof window.__replayClassicReveals === 'function') {
+          window.__replayClassicReveals();
+        }
         window.setTimeout(function () {
           loaderEl.classList.remove('is-transition');
           loaderEl.style.backgroundColor = '';
@@ -12411,7 +12708,7 @@ body[data-view-mode="classic"] .room3d-root {
       label: '💻 书桌',
       kicker: 'EMBODIED AI · WORKBENCH',
       title: '书桌双屏工作台',
-      desc: '聚焦「室内轮式送餐机器人在行人临时遮挡下的安全视觉导航」三阶段递进实验（CoRL 2025 压测 · MuJoCo v26 交互演示 · MuJoCo 4.1 3D RL 先导）与 7 个精选研究与产品项目，可在此体验交互仿真并直达开源仓库。',
+      desc: '聚焦「室内轮式送餐机器人在行人临时遮挡下的安全视觉导航」，核心成果已收束为 IEEE RA-L 在审独立论文（600 局防洒盲区基准），并完整保留前期三步递进实验与 7 个精选项目。',
       tags: ['具身智能', '安全视觉导航', 'AI 多渠道运营中心', '国家级大创'],
       classicAnchor: '#embodied',
       primaryLabel: '在经典主页查看具身仿真 →',
@@ -16479,7 +16776,25 @@ body[data-view-mode="classic"] .room3d-root {
                   '<div class="drawer-card-meta">RESEARCH DIRECTION · 服务型具身智能</div>' +
                   '<div class="drawer-card-title">室内轮式送餐机器人：临时遮挡下的安全视觉导航</div>' +
                   '<p class="drawer-card-sub">围绕桌面齐平出餐与防洒平顺控制需求，在<strong>约束强化学习（PPO-Lagrangian）</strong>框架中融合<strong>遮挡时长、近期视觉观测与场景可见度</strong>，力争在同等安全底线下减少不必要等待时间。</p>' +
-                  '<p class="drawer-card-sub" style="margin-top:0.45rem;">目前已按“问题诊断 → 经典规划基线 → 3D 跨构型 RL 先导”推进三步递进实验：</p>' +
+                  '<p class="drawer-card-sub" style="margin-top:0.45rem;">目前已在可控仿真中跑通核心闭环并投稿 IEEE RA-L（在审），同时保留前期三步递进实证：</p>' +
+                '</div>' +
+                '<div class="drawer-card accent-left">' +
+                  '<div class="drawer-card-meta">CURRENT MILESTONE · IEEE RA-L 在审独立论文 (26-8010)</div>' +
+                  '<div class="drawer-card-title">轮式防洒盲区导航基准与双约束 PPO-Lagrangian</div>' +
+                  '<p class="drawer-card-sub">独立一作论文，构建 MuJoCo 4.1 轮式送餐与二维阻尼摆液体晃动基准，提出 6 维有界反射遮挡时长信念与双约束 PPO-Lagrangian 控制器，完成 600 局配对评测。</p>' +
+                  '<div class="drawer-gif-wrap" style="background:#fff;padding:6px;border-radius:10px;">' +
+                    '<img src="./media/ral_method_overview.png" alt="IEEE RA-L 系统架构总览" loading="lazy" />' +
+                  '</div>' +
+                  '<div class="drawer-v10-stats">' +
+                    '<div class="drawer-v10-stat"><strong>2.67%</strong><span>碰撞率 (p=0.014)</span></div>' +
+                    '<div class="drawer-v10-stat"><strong>18.73° (-54.7%)</strong><span>峰值液体晃动</span></div>' +
+                    '<div class="drawer-v10-stat"><strong>±5.03%</strong><span>波动降 &gt;2×</span></div>' +
+                  '</div>' +
+                  '<div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;gap:0.5rem;">' +
+                    '<a class="room3d-btn primary" href="https://doi.org/10.5281/zenodo.25041458" target="_blank" rel="noopener noreferrer">Zenodo 预印本 (DOI) ↗</a>' +
+                    '<a class="room3d-btn" href="https://github.com/clearyzm/mujoco-occlusion-nav" target="_blank" rel="noopener noreferrer">GitHub 基准 ↗</a>' +
+                    '<button type="button" class="room3d-btn" data-jump-classic-anchor="#ral-antispill-paper">经典页详情 →</button>' +
+                  '</div>' +
                 '</div>' +
                 '<div class="drawer-card accent-left">' +
                   '<div class="drawer-card-meta">STEP 01 · 失效边界诊断 · CORL 2025</div>' +
@@ -16517,7 +16832,7 @@ body[data-view-mode="classic"] .room3d-root {
                 '<div class="drawer-card accent-left">' +
                   '<div class="drawer-card-meta">STEP 03 · 3D 跨构型 RL 先导 · MUJOCO 4.1</div>' +
                   '<div class="drawer-card-title">MuJoCo 4.1 遮挡感知 PPO 安全导航先导验证</div>' +
-                  '<p class="drawer-card-sub">以宇树 Go2 为高层策略解耦测试台，在 L 型盲区走廊与 5 线 LiDAR 下完成 50 局配对消融；后续硕士阶段将回归轮式防洒载体，升级至 RGB-D + 遮挡时长 + PPO-Lagrangian。</p>' +
+                  '<p class="drawer-card-sub">以宇树 Go2 为高层策略解耦测试台，在 L 型盲区走廊与 5 线 LiDAR 下完成 50 局配对消融，验证了遮挡感知 RL 的可行性，并直接推动了上方轮式防洒双约束论文的完成。</p>' +
                   '<div class="drawer-v10-stats">' +
                     '<div class="drawer-v10-stat"><strong>0.57 → 1.03 m</strong><span>安全距 +80.7%</span></div>' +
                     '<div class="drawer-v10-stat"><strong>100% / 0.0%</strong><span>成功率 / 碰撞率</span></div>' +
@@ -16538,11 +16853,12 @@ body[data-view-mode="classic"] .room3d-root {
               return (
                 '<div class="drawer-card accent-left">' +
                   '<div class="drawer-card-meta">RESEARCH 01 · EMBODIED AI · 核心方向</div>' +
-                  '<div class="drawer-card-title">具身智能安全视觉导航与三阶段仿真研究</div>' +
-                  '<p class="drawer-card-sub">① CoRL 2025（GenSafeNav）1,000 局复现 + 300 局 1.5s 遮挡压测（碰撞 2.0% → 16.0%）；② 开源 MuJoCo 餐厅 RGB-D 原型（v26 交互版，6/6 零碰撞、2,518 帧零误差审计）；③ MuJoCo 4.1 3D PPO 跨构型先导（50 局配对安全距 +80.7%）。</p>' +
+                  '<div class="drawer-card-title">具身智能安全视觉导航与 IEEE RA-L 在审独立论文</div>' +
+                  '<p class="drawer-card-sub">从 CoRL 2025 压测（碰撞 2.0% → 16.0%）、MuJoCo v26 3D 餐厅原型到 Go2 跨构型先导，最终收束为 IEEE RA-L 在审独立论文（ID: 26-8010）：600 局配对评测将峰值液体晃动压低 54.7%、碰撞率降至 2.67%（p=0.014）。</p>' +
                   '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.35rem;">' +
-                    '<a class="drawer-link" href="https://github.com/clearyzm/mujoco-occlusion-nav" target="_blank" rel="noopener noreferrer">Stage 1-2 仓库 ↗</a>' +
-                    '<a class="drawer-link" href="https://github.com/clearyzm/go2-occlusion-nav-mujoco" target="_blank" rel="noopener noreferrer">Stage 3 仓库 ↗</a>' +
+                    '<a class="drawer-link" href="https://doi.org/10.5281/zenodo.25041458" target="_blank" rel="noopener noreferrer">Zenodo 预印本 ↗</a>' +
+                    '<a class="drawer-link" href="https://github.com/clearyzm/mujoco-occlusion-nav" target="_blank" rel="noopener noreferrer">主基准仓库 ↗</a>' +
+                    '<a class="drawer-link" href="https://github.com/clearyzm/go2-occlusion-nav-mujoco" target="_blank" rel="noopener noreferrer">Go2 先导仓库 ↗</a>' +
                   '</div>' +
                 '</div>' +
                 '<div class="drawer-card">' +
@@ -16603,21 +16919,21 @@ body[data-view-mode="classic"] .room3d-root {
                   '<div class="drawer-card-meta">01 · 具身智能与 AI 探索</div>' +
                   '<div class="drawer-skill-sub">聚焦室内安全视觉导航仿真、强化学习约束建模与多模态应用</div>' +
                   '<div class="drawer-tags">' +
-                    '<span class="drawer-tag drawer-tag-core">MuJoCo / MjSpec</span><span class="drawer-tag drawer-tag-core">Safe RL / PPO</span><span class="drawer-tag drawer-tag-core">PyTorch / Gymnasium</span><span class="drawer-tag">Stable-Baselines3</span><span class="drawer-tag">RGB-D / YOLOv8 / OpenCV</span><span class="drawer-tag">LSTM / Transformer</span><span class="drawer-tag">LLM / RAG</span><span class="drawer-tag">多模态 Agent</span>' +
+                    '<span class="drawer-tag drawer-tag-core">MuJoCo / MjSpec</span><span class="drawer-tag drawer-tag-core">Constrained RL / PPO-Lagrangian</span><span class="drawer-tag drawer-tag-core">PyTorch / Gymnasium</span><span class="drawer-tag">Stable-Baselines3</span><span class="drawer-tag">RGB-D / YOLOv8 / OpenCV</span><span class="drawer-tag">LSTM / Transformer</span><span class="drawer-tag">LLM / RAG</span><span class="drawer-tag">多模态 Agent</span><span class="drawer-tag">统计检验与基准评估</span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="drawer-card drawer-skill-card tone-emerald">' +
                   '<div class="drawer-card-meta">02 · 产品与项目交付</div>' +
                   '<div class="drawer-skill-sub">覆盖央企 AI 巡检现场落地、多端软件交付与第三方生态接入</div>' +
                   '<div class="drawer-tags">' +
-                    '<span class="drawer-tag drawer-tag-core">项目推进</span><span class="drawer-tag drawer-tag-core">交付验收</span><span class="drawer-tag drawer-tag-core">PRD</span><span class="drawer-tag">需求拆解</span><span class="drawer-tag">SOP 沉淀</span><span class="drawer-tag">人工审核边界</span>' +
+                    '<span class="drawer-tag drawer-tag-core">项目推进</span><span class="drawer-tag drawer-tag-core">交付验收</span><span class="drawer-tag drawer-tag-core">PRD</span><span class="drawer-tag">需求拆解</span><span class="drawer-tag">SOP 沉淀</span><span class="drawer-tag">人机协同与审核边界</span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="drawer-card drawer-skill-card tone-amber">' +
                   '<div class="drawer-card-meta">03 · 开发与创意工程</div>' +
                   '<div class="drawer-skill-sub">独立完成全栈建站、自动化工作流与 Remotion 代码动画创作</div>' +
                   '<div class="drawer-tags">' +
-                    '<span class="drawer-tag drawer-tag-core">Python</span><span class="drawer-tag drawer-tag-core">Django</span><span class="drawer-tag drawer-tag-core">Remotion</span><span class="drawer-tag">HTML/CSS/JS</span><span class="drawer-tag">MySQL</span><span class="drawer-tag">Docker</span><span class="drawer-tag">Cursor</span><span class="drawer-tag">Figma</span><span class="drawer-tag">Gemini / Claude</span>' +
+                    '<span class="drawer-tag drawer-tag-core">Python</span><span class="drawer-tag drawer-tag-core">Django</span><span class="drawer-tag drawer-tag-core">Remotion</span><span class="drawer-tag">HTML/CSS/JS</span><span class="drawer-tag">MySQL</span><span class="drawer-tag">Docker</span><span class="drawer-tag">Cursor</span><span class="drawer-tag">Figma</span><span class="drawer-tag">LaTeX</span><span class="drawer-tag">Git / GitHub</span><span class="drawer-tag">Gemini</span><span class="drawer-tag">Claude</span><span class="drawer-tag">ChatGPT</span>' +
                   '</div>' +
                 '</div>'
               );
@@ -16778,7 +17094,7 @@ body[data-view-mode="classic"] .room3d-root {
               return (
                 '<div class="drawer-card accent-left">' +
                   '<div class="drawer-card-meta">03 ABOUT · 几句话关于我</div>' +
-                  '<p class="drawer-card-sub">从广东河源一路走到华师与深圳，性格温和但不慢热，喜欢和人聊天，也享受一个人把想法跑通的安静时刻。2023 年赶上 AI 时代开端，如今正一边在北斗院推动 AI 落地一线业务，一边探索具身智能与服务机器人——<strong>步履不停，每天都在向前。</strong></p>' +
+                  '<p class="drawer-card-sub">从广东河源一路走到华师与深圳，我把自己看作一名 <strong>Explorer（探索者）</strong>——带着好奇心走进制造业、互联网与央国企一线担任项目经理实习生，也跨界探索 AI+交通、AI+金融、AI+教育、AI+自媒体与具身智能。当全球产业与社会正共同走向“让 AI 进入物理世界”的时代浪潮，我一边在北斗院推动 AI 落地，一边深耕服务机器人安全导航——<strong>不断探索自身与世界的边界，步履不停。</strong></p>' +
                 '</div>' +
                 '<div class="drawer-card">' +
                   '<div class="drawer-card-meta">02 NOW · 此刻正在推进</div>' +
@@ -16881,6 +17197,9 @@ body[data-view-mode="classic"] .room3d-root {
                 '</div>' +
                 '<a href="https://github.com/clearyzm" class="drawer-contact-row" target="_blank" rel="noopener noreferrer">' +
                   '<div><div class="drawer-card-meta" style="margin:0;">GITHUB</div><strong>@clearyzm</strong></div><span>↗</span>' +
+                '</a>' +
+                '<a href="https://orcid.org/0009-0005-3201-7557" class="drawer-contact-row" target="_blank" rel="noopener noreferrer">' +
+                  '<div><div class="drawer-card-meta" style="margin:0;">ORCID · ACADEMIC ID</div><strong>0009-0005-3201-7557</strong></div><span>↗</span>' +
                 '</a>'
               );
             }
@@ -18978,19 +19297,19 @@ body[data-view-mode="classic"] .room3d-root {
     yuefusi: '在深圳悦孚斯科技有限公司（2026.10–2026.11）担任项目实习生期间，我主要负责项目立项与确认样资料的编制核对归档、样品进出库管理与组装测试跟进、说明书及外箱唛头排期追踪与延期协调，以及会议纪要和日常项目协同支持。',
     delivery: '在深圳极客跳动（2026.06–2026.08）担任项目助理期间，我独立推进了 10+ 多端客户项目（App/Web/小程序/企业系统，10 人团队，最高并行 6 项，按期上线率 90%+）；完成了 50+ 项第三方平台接入（微信/支付宝支付、云/OSS、DNS 解析与 ICP 备案、短信/IM/电子签约/地图 API），并主导 Apple App Store、Google Play 及主流安卓商店 10+ 版本提审上架，还用 Codex + 30+ AI Skill 将客户漏回核查从 10 分钟压至 1 分钟。',
     traffic: '我的国家级大学生创新训练计划课题是「智能交通信号控制系统」（2025.03–2026.04，已顺利结项并获软件著作权登记 1 项）。系统采用“交通感知—流量预测—配时决策—规则校验—结果展示”五层闭环，融合 YOLOv8/OpenCV、LSTM+Transformer 与 DDQN 强化学习，并引入最小绿灯/行人过街/相位互斥等硬性安全约束，在 Vissim 仿真中较定周期方案降低 18% 平均车辆延误。',
-    embodied: '今天的 AI 已经展现出惊人的智能，却大多仍停留在屏幕与对话框里；我相信唯有具身智能，才能让它真正走进物理空间、成为服务千家万户的日常伙伴。我目前聚焦 Safe / Constrained RL、室内临时遮挡下的安全视觉导航、轮式送餐载体探索与未来 Sim2Real 落地。',
-    sim: '我面向室内轮式送餐机器人的安全视觉导航研究按三步递进推进：① 在本地 RTX 4060 复现 CoRL 2025（GenSafeNav）4 模型 1,000 局官方评测（Ours_GST 97.20% SR），并通过 300 局临时遮挡压测发现 1.5s 遮挡下碰撞率飙升 8 倍（2.0% → 16.0%）；② 搭建并开源 MuJoCo 3D 餐厅 RGB-D 经典规划原型（clearyzm/mujoco-occlusion-nav，v26 交互版），实现 6/6 冻结零碰撞与 2,518 帧零误差审计，同时剖析出启发式调参的等待时间上限；③ 在 MuJoCo 4.1 中以宇树 Go2 为跨构型解耦测试台完成 3D PPO 先导验证（clearyzm/go2-occlusion-nav-mujoco），50 局配对消融将最小人机安全距提升 +80.7%（0.57 → 1.03 m，耗时仅 +9.1%），为硕士阶段回归轮式防洒载体并升级 RGB-D + 遮挡时长 + PPO-Lagrangian 约束强化学习奠定基线。点小屋里的「💻 书桌」就能直接查看全部三步成果！',
+    embodied: '作为一名 Explorer（探索者），我在走过制造业、互联网与央国企一线后，越来越笃定具身智能是 AI 走向物理世界的关键浪潮。我目前聚焦室内轮式送餐机器人的遮挡感知安全视觉导航，已独立完成 600 局防洒盲区基准与双约束 PPO-Lagrangian 论文（IEEE RA-L 在审，ID: 26-8010，Zenodo DOI: 10.5281/zenodo.25041458），接下来正向真实 RGB-D 视觉、密集人群场景与 Sim2Real 真机演进。',
+    sim: '我面向室内轮式送餐机器人的安全视觉导航研究已形成一条完整主线：先通过 CoRL 2025 压测发现 1.5s 临时遮挡下碰撞率飙升 8 倍（2.0% → 16.0%），再搭建 MuJoCo 3D 餐厅经典基线（v26 交互版）与 Go2 跨构型 3D PPO 先导，最终收束为独立一作论文（IEEE RA-L 在审，ID: 26-8010，Zenodo DOI: 10.5281/zenodo.25041458）——在 600 局配对防洒盲区基准中将峰值液体晃动降低 54.7%（41.37° → 18.73°）、碰撞率压至 2.67%（p = 0.014）。接下来将继续向真实 RGB-D 视觉前端、多行人复杂场景与轮式 Sim2Real 演进。点小屋里的「💻 书桌」就能查看全部细节！',
     aiops: '「AI 多渠道内容运营中心」是我在极客跳动推动内部上线的真实 AI 产品，覆盖官网、公众号与小红书三渠道，打通“选题—检索—生成—配图—质检—复核—草稿”端到端链路，把一次跨三渠道内容工作量从 3 天压缩到了半天。',
     audit: '「间接提示词注入下的 AI 审计证据完整性研究」基于美国 SEC Company Facts 公开财务数据构建 Python 评测基准，采集分析 132 条 LLM 推理轨迹，从来源、主体、报告期、数据定位与结论支撑 5 个维度，系统评测财务文档内嵌恶意指令时 LLM 审计结论的可靠性。',
     moying: '「墨影 AI 漫剧创作平台」是我探索的多模态创作者一体化工作台，将文字、图像、视频、音频、画布与短剧生产链路整合至同一界面。',
     booking: '「跨端会议室预约系统」是我做的企业办公产品 Sandbox，完整定义了多会议室状态机与“选时段即占位”的并发防冲突规则，输出了 Web 与微信小程序双端原型。',
     edu: '我本科就读于华南师范大学（211）信息管理与信息系统（中外合办），2023.09–2027.06，GPA 3.75/5.0（专业前 12%），综合测评排名 7/94（TOP 7.4%），已通过 CET-6 与 IELTS 6.0。',
     honors: '目前拿到的代表性成果包括：国家级大学生创新创业训练计划结项、中国国际大学生创新大赛省级奖项、软件著作权登记 1 项，以及 GPA 前 12%、综合测评 7/94（TOP 7.4%）的优异成绩。',
-    skills: '我的实操技术栈横跨三大块：1）具身与 AI：MuJoCo / MjSpec、Safe RL / PPO、PyTorch / Gymnasium、Stable-Baselines3、RGB-D / YOLOv8 / OpenCV、LSTM / Transformer、LLM / RAG、多模态 Agent；2）项目交付：WBS、关键路径、PRD、第三方接入与多商店上架、SOP 沉淀；3）工具开发：Python、MySQL、HTML/CSS/JS、Cursor、Remotion、Figma、Docker。',
+    skills: '我的实操技术栈横跨三大块：1）具身与 AI：MuJoCo / MjSpec、Constrained RL / PPO-Lagrangian、PyTorch / Gymnasium、Stable-Baselines3、RGB-D / YOLOv8 / OpenCV、LSTM / Transformer、LLM / RAG、多模态 Agent、统计检验与基准评估；2）产品与交付：PRD、需求拆解、项目推进、交付验收、SOP 沉淀、人机协同与审核边界；3）开发与创意工具：Python、Django、LaTeX、Git / GitHub、MySQL、HTML/CSS/JS、Docker、Cursor、Gemini、Claude、ChatGPT、Remotion、Figma。',
     video: '我业余独立运营自媒体，已在抖音等平台发布 50+ 条原创视频——用代码编写 Remotion 动画拆解杰文斯悖论、小镇经济、心理逆反、辛普森悖论、马太效应以及 vibe音乐演绎等作品。点小屋里的「📺 科普放映角」就能直接观看！',
     hobbies: '关上电脑后，我喜欢到处旅行（足迹覆盖 7 省 14 城：青岛、威海、成都、重庆、张家界、南昌、赣州、南宁、柳州、梧州、广州、佛山·顺德、深圳、河源）、保持一周三练健身、周末打篮球和乒乓球，闲暇时也会和朋友开几局英雄联盟、三角洲行动，或慢慢推《丝之歌》。',
     mubuyizhe: '「木不易折 · AI 信息服务站」（mubuyizhe.cn）是我基于 Django 独立全栈开发并已备案上线的个人 AI 教程与资料站，完整打通了支付宝支付解锁、一次性下载令牌与文档动态水印交付，站内还藏了一个趣味跑酷小游戏。点小屋门边的「✉️ 联系与简历」或书桌项目区就能直接访问！',
-    contact: '欢迎随时联系我！邮箱：2914406562@qq.com；微信：yzm2914406562；GitHub：@clearyzm；独立 AI 信息服务站「木不易折」已正式上线：mubuyizhe.cn。点小屋门边的「✉️ 联系」信箱即可直达或下载中英文简历！',
+    contact: '欢迎随时联系我！邮箱：2914406562@qq.com；微信：yzm2914406562；GitHub：@clearyzm；ORCID：0009-0005-3201-7557；独立 AI 信息服务站「木不易折」：mubuyizhe.cn。点小屋门边的「✉️ 联系」信箱即可直达或下载中英文简历！',
     greeting: '你好呀！欢迎来到杨子墨的 3D 小屋～你可以问我“你叫什么名字”“大创课题是什么”“极客跳动做了什么”“具身智能研究”或“怎么联系你”。'
   };
 
@@ -19056,19 +19375,19 @@ body[data-view-mode="classic"] .room3d-root {
     delivery: 'At Shenzhen GeekDance (Jun–Aug 2026), I coordinated 10+ multi-platform projects (up to 6 concurrent, 90%+ on-time delivery), handled 50+ third-party integrations (WeChat/Alipay Pay, Cloud/OSS, DNS, ICP, Maps) and 10+ App Store/Google Play releases, and cut missed-reply checks from 10 min to 1 min with Codex.',
     yuefusi: 'At Shenzhen Yuefusi Technology (Oct–Nov 2026), I managed project initiation and approved-sample archives, coordinated sample assembly and testing reports, and tracked manual/shipping-mark schedules.',
     traffic: 'My National Innovation Program project is an Intelligent Traffic Signal Control System (completed, 1 software copyright) combining YOLOv8/OpenCV, gated LSTM-Transformer, and DDQN with hard safety constraints—cutting average vehicle delay by 18% in VISSIM.',
-    embodied: 'Today\'s AI already demonstrates remarkable intelligence, yet still lives mostly inside screens and chat windows; Embodied AI is the concrete bridge bringing it into everyday physical spaces. I focus on Safe / Constrained RL, occlusion-aware safe visual navigation, wheeled delivery robot exploration, and future Sim2Real transfer.',
-    sim: 'My occlusion-aware safe visual navigation research for wheeled indoor food-delivery robots spans three progressive stages: (1) reproduced all 4 official CoRL 2025 (GenSafeNav) models (1,000 ep, Ours_GST 97.20% SR) on a local RTX 4060 and ran 300-ep stress tests exposing an 8× collision spike (2.0% → 16.0%) under 1.5s occlusion; (2) open-sourced a MuJoCo 3D restaurant RGB-D classical planning baseline (clearyzm/mujoco-occlusion-nav, v26 interactive showcase) with 6/6 zero-collision frozen tests and 2,518-frame zero-diff audits, revealing the tuning ceiling of rule-based heuristics; and (3) completed a MuJoCo 4.1 cross-embodiment 3D PPO pilot on Unitree Go2 (clearyzm/go2-occlusion-nav-mujoco), where 50-seed paired ablation increased minimum human-robot clearance by +80.7% (0.57 → 1.03 m) at +9.1% travel-time overhead—bridging into MPhil work on wheeled anti-spill RGB-D + occlusion-duration + PPO-Lagrangian constrained RL. Click the Desk to explore all three stages!',
+    embodied: 'As an Explorer who stepped across manufacturing, tech startups, and SOEs, I see Embodied AI as the defining wave bringing AI into physical spaces. My sole-author manuscript on occlusion-duration-aware anti-spill wheeled navigation (600-rollout MuJoCo 4.1 benchmark) is under review at IEEE RA-L (ID: 26-8010; Zenodo DOI: 10.5281/zenodo.25041458), and I am now extending toward noisy RGB-D perception, denser crowds, and Sim2Real transfer.',
+    sim: 'My occlusion-aware safe visual navigation work follows one continuous arc: starting from CoRL 2025 stress tests (8× collision spike under 1.5s occlusion), a MuJoCo 3D restaurant RGB-D classical baseline (v26 showcase), and a Go2 3D PPO pilot, it converged into a sole-author manuscript under review at IEEE RA-L (ID: 26-8010; Zenodo DOI: 10.5281/zenodo.25041458)—cutting peak liquid slosh by 54.7% (41.37° → 18.73°) and pedestrian collisions to 2.67% (p = 0.014) across 600 paired rollouts. Next steps extend toward noisy RGB-D perception, denser crowds, and wheeled Sim2Real transfer. Click the Desk to explore!',
     aiops: 'The Multichannel AI Content Operations Center is an internal platform I delivered across Web, WeChat, and Xiaohongshu—compressing 3-channel content production from ~3 days to ~0.5 day with human-in-the-loop guardrails.',
     audit: 'My independent AI Audit Safety study builds a Python benchmark on US SEC Company Facts data, analyzing 132 LLM inference traces across 5 dimensions to evaluate audit evidence integrity under indirect prompt injection.',
     moying: 'Moying AI Comic Drama Studio is a unified multimodal creator workspace integrating text, image, video, audio, canvas, and short-drama Agent workflows.',
     booking: 'Cross-Platform Meeting Room Booking is an enterprise product sandbox with concurrency-safe slot locking and Web/Mini-Program prototypes.',
     edu: 'I study IM&IS (Sino-British joint program with Univ. of Aberdeen) at South China Normal University (2023–2027), GPA 3.75/5.0 (Top 12%), Comprehensive Rank 7/94 (Top 7.4%), CET-6 & IELTS 6.0.',
     honors: 'Key milestones include National Innovation Program completion, Provincial Award in China Int\'l College Students\' Innovation Competition, 1 Software Copyright, GPA Top 12%, and Rank 7/94 (Top 7.4%).',
-    skills: 'My hands-on stack spans Embodied AI & ML (MuJoCo/MjSpec, Safe RL/PPO, PyTorch/Gymnasium, Stable-Baselines3, RGB-D/YOLOv8/OpenCV, LSTM/Transformer, LLM/RAG, Multimodal Agents), Product & Delivery (PRD, WBS, 3rd-party integrations, App Store releases), and Dev Tools (Python, MySQL, HTML/CSS/JS, Remotion, Docker).',
+    skills: 'My hands-on stack spans Embodied AI & ML (MuJoCo/MjSpec, Constrained RL/PPO-Lagrangian, PyTorch/Gymnasium, Stable-Baselines3, RGB-D/YOLOv8/OpenCV, LSTM/Transformer, LLM/RAG, Multimodal Agents, Statistical Evaluation), Product & Delivery (PRD, WBS, 3rd-party integrations, App Store releases, Human-in-the-Loop), and Dev Tools (Python, Django, LaTeX, Git/GitHub, MySQL, HTML/CSS/JS, Docker, Cursor, Gemini, Claude, ChatGPT, Remotion, Figma).',
     video: 'I independently produce and publish 50+ original short videos on Douyin and other social platforms using code-driven Remotion animations—covering Jevons Paradox, County Economy, Psychological Reactance, Simpson\'s Paradox, Matthew Effect, and Vibe Music Visual.',
     hobbies: 'Outside work, I love traveling across China (14 cities across 7 provinces including Qingdao, Chengdu, Chongqing, Nanchang, Nanning, Guangzhou, Foshan·Shunde, Shenzhen, and Heyuan), strength training 3x/week, basketball, ping pong, League of Legends, Delta Force, and Hollow Knight: Silksong.',
     mubuyizhe: 'Mubuyizhe · AI Info Service (mubuyizhe.cn) is a Django full-stack AI tutorials & digital resources site I built and deployed end-to-end—complete with Alipay checkout unlock, one-time download tokens, dynamic per-order watermarking, and a mini parkour game.',
-    contact: 'Feel free to reach out! Email: 2914406562@qq.com · WeChat: yzm2914406562 · GitHub: @clearyzm · Live AI service site: mubuyizhe.cn. Click the Contact mailbox in the 3D Room to visit or download my CVs!',
+    contact: 'Feel free to reach out! Email: 2914406562@qq.com · WeChat: yzm2914406562 · GitHub: @clearyzm · ORCID: 0009-0005-3201-7557 · Live site: mubuyizhe.cn. Click the Contact mailbox in the 3D Room to visit or download my CVs!',
     greeting: 'Hello! Welcome to Yang Zimo\'s 3D courtyard room—ask me about Embodied AI, Beidou Institute, GeekDance, traffic DRL research, or CVs!'
   };
 
@@ -19516,11 +19835,11 @@ body[data-view-mode="classic"] .room3d-root {
         var steps = isEn ? [
           ['STEP 01 · OFFICIAL REPRO', 'Reproduce CoRL 2025 SOTA', 'Verified all 4 official checkpoints on RTX 4060 (1,000 ep): Ours_GST reaches 97.20% SR with 5× fewer collisions than CrowdNav++.'],
           ['STEP 02 · STRESS TEST', 'Inject Temporary Occlusion', 'Masked occluded humans in CrowdSimPredRealGST without altering ground-truth scoring: 1.5s occlusion triggers an 8× collision spike (2% → 16%).'],
-          ['STEP 03 · RESEARCH GOAL', 'Next: Occlusion-Aware Safe RL', 'Directly defines my next research goal: feeding explicit occlusion duration & scene visibility into DtACI + PPO-Lagrangian to close this safety gap without excessive waiting.']
+          ['STEP 03 · TO RA-L PAPER', 'Occlusion Belief + Dual PPO-Lag', 'Directly motivated the sole-author RA-L manuscript above: pairing a 6-D bounded occlusion-duration belief with dual-constraint PPO-Lagrangian across 600 paired rollouts.']
         ] : [
           ['STEP 01 · 官方基线复现', '跑通 CoRL 2025 全量评测', '在 RTX 4060 上复现 4 个官方预训练模型共 1,000 局，确认 Ours_GST 达 97.20% 成功率（碰撞较 CrowdNav++ 降 5 倍）。'],
           ['STEP 02 · 临时遮挡压测', '定位顶会 SOTA 失效边界', '不修改原权重与碰撞评分，注入 1.5s 周期临时遮挡后，SOTA 碰撞率暴涨 8 倍（2% → 16%）、轨迹侵入率暴涨 2.9 倍。'],
-          ['STEP 03 · 后续研究目标', '显式遮挡建模 + Constrained RL', '基于上述失效边界，我的下一步研究目标是将「遮挡时长与场景可见度」显式融入 DtACI + PPO-Lagrangian，在守住安全下减少不必要停顿。']
+          ['STEP 03 · 演进至 RA-L 论文', '显式遮挡信念 + 双约束 PPO-Lag', '这一失效边界直接催生了上方的独立论文：将 6 维有界遮挡时长信念与双约束 PPO-Lagrangian 融入轮式防洒盲区导航，并在 600 局配对基准中完成验证。']
         ];
         stepsEl.innerHTML = steps.map(function (st, idx) {
           return '<div class="repro-step' + (idx === 2 ? ' is-bridge' : '') + '"><div class="repro-step-num">' + st[0] + '</div><h4>' + st[1] + '</h4><p>' + st[2] + '</p></div>';
@@ -19825,25 +20144,41 @@ body[data-view-mode="classic"] .room3d-root {
     ['[data-edit-id="embodied-thesis"]', 'Today\'s AI already demonstrates remarkable intelligence, yet still lives mostly inside screens and chat windows; only <span class="accent-mark">Embodied AI can bring it into physical spaces as an everyday partner for households</span>.'],
     ['[data-edit-id="embodied-bridge"]', 'When physical robots outnumber humans several times over, ensuring they coexist safely and naturally in future cities becomes the concrete engineering frontier.'],
     ['[data-edit-id="embodied-research-title"]', 'Safe Visual Navigation for Wheeled Indoor Food-Delivery Robots under Temporary Pedestrian Occlusion'],
-    ['[data-edit-id="embodied-research-desc"]', 'Anchored on real-world dense indoor restaurants—where a <strong>wheeled delivery chassis</strong> with a table-aligned tray demands <strong>low-jerk, anti-spill smooth motion</strong>—my research addresses <strong>safe visual navigation under temporary pedestrian occlusion (POMDP)</strong>. To overcome conservative freezing and sudden collisions when pedestrians disappear behind partitions or crowds, my MPhil research plan integrates <strong>occlusion duration</strong>, <strong>recent visual observations</strong>, and <strong>scene visibility</strong> into <strong>Constrained RL (PPO-Lagrangian)</strong>, aiming to reduce unnecessary waiting time at equivalent safety levels. Below are the four progressive stages built toward this thesis, culminating in a sole-author manuscript under review at <strong>IEEE RA-L</strong> (ID: 26-8010):'],
+    ['[data-edit-id="embodied-research-desc"]', 'Anchored on real-world dense indoor restaurants—where a <strong>wheeled delivery chassis</strong> with a table-aligned tray demands <strong>low-jerk, anti-spill smooth motion</strong>—my long-term focus is <strong>safe visual navigation under temporary pedestrian occlusion (POMDP)</strong>. To overcome conservative freezing and sudden collisions when pedestrians disappear behind partitions or crowds, my core idea brings <strong>occlusion duration</strong>, <strong>recent visual observations</strong>, and <strong>scene visibility</strong> into <strong>Constrained RL (PPO-Lagrangian)</strong>. This work unfolds along one continuous arc: having validated the core control loop in an IEEE RA-L manuscript under review, I am now pushing forward toward real RGB-D perception, denser crowds, and wheeled Sim2Real transfer.'],
+    ['[data-edit-id="arc-1-title"]', 'Core Closed Loop &amp; RA-L Manuscript'],
+    ['[data-edit-id="arc-1-desc"]', 'Built a 600-rollout anti-spill blind-corner benchmark and dual-constraint PPO-Lagrangian paper (IEEE RA-L under review), refining iteratively with review feedback.'],
+    ['[data-edit-id="arc-2-title"]', 'Real Visual Perception &amp; Richer Scenes'],
+    ['[data-edit-id="arc-2-desc"]', 'Moving from geometric ray visibility to noisy RGB-D perception, denser multi-pedestrian layouts, and recurrent/safety-filter baselines.'],
+    ['[data-edit-id="arc-3-title"]', 'Wheeled Chassis &amp; Sim2Real Transfer'],
+    ['[data-edit-id="arc-3-desc"]', 'Exploring table-aligned wheeled delivery ergonomics and domain-randomized Sim2Real validation in physical indoor spaces.'],
+    ['[data-edit-id="prior-evo-title"]', 'Prior Evolution: From Failure Diagnosis &amp; Classical Baseline to Cross-Embodiment RL'],
+    ['[data-edit-id="prior-evo-sub"]', 'Before converging into the sole-author manuscript above, this research progressed through three grounded steps: stress-testing SOTA failure modes, diagnosing a 3D classical planner, and piloting 3D RL avoidance.'],
     ['[data-edit-id="sim-results-title"]', 'Step 2: Classical Baseline &amp; Bottleneck Analysis — MuJoCo 3D Restaurant RGB-D Prototype'],
     ['[data-edit-id="sim-results-desc"]', 'Directly addressing the occlusion failure mode from Step 1, I built a <strong>classical perception–planning baseline</strong> for wheeled indoor restaurant delivery in MuJoCo (RGB-D sensing + constant-velocity uncertainty propagation + velocity-space sampling, upgraded to the v26 interactive 3D showcase), complete with frozen D/E ablation, terminal-stopping fix, and a 2,518-frame zero-diff audit. The prototype also exposes the ceiling of hand-crafted heuristics—cutting ID switches (5 → 2) incurs +0.588s waiting time and complex detours still show &lt;0.20m near-misses—motivating the shift to learning-based RL in Step 3.'],
     ['[data-edit-id="stage3-title"]', 'Step 3: Cross-Embodiment 3D RL Pilot — MuJoCo 4.1 Occlusion-Aware Safe Navigation'],
     ['[data-edit-id="stage3-desc"]', 'To move past the manual tuning limits of Step 2, I built a 3D <strong>PPO</strong> navigation testbed in MuJoCo 4.1 (<code>MjSpec</code>). In an L-shaped blind corridor with a moving pedestrian, top-mounted 5-ray LiDAR (±75°), and visibility-gated 13-D observations, 50-seed paired evaluation shows Risk-Aware PPO maintains 100% success and 0.0% collisions while raising minimum pedestrian clearance from 0.57 m to 1.03 m (+80.7%), with a 9.1% increase in average travel time (9.20 → 10.04 s).'],
     ['[data-edit-id="stage3-glide-note"]', '<strong>Note on Go2\'s gliding motion:</strong> Go2 glides rather than trots in the clip because this test only trains the high-level planar velocity policy (v, ω); the base tracks commands via a velocity/attitude stabilizer while the 12 leg joints stay in a nominal damped standing posture. Keeping locomotion abstracted lets 4-core CPU training focus strictly on avoidance behavior without gait-control overhead, and the planar velocity interface carries over directly to a wheeled delivery chassis.'],
-    ['[data-edit-id="stage3-next-note"]', '<strong>Next steps:</strong> Next, I will move back to a wheeled delivery chassis with low-jerk anti-spill motion constraints, replace the 5-ray LiDAR with RGB-D input, add explicit occlusion duration and scene visibility to the state, and switch from scalar penalties to PPO-Lagrangian constraints—testing how to cut unnecessary waiting in denser multi-pedestrian crowds at equal safety before moving toward hardware tests.'],
+    ['[data-edit-id="stage3-next-note"]', '<strong>Bridge to the RA-L Paper Above:</strong> This cross-embodiment pilot validated occlusion-aware RL and directly led to the sole-author manuscript above—returning to a wheeled delivery chassis with liquid-slosh dynamics, dual-constraint PPO-Lagrangian, and a 6-D bounded reflective occlusion-duration belief.'],
     ['[data-edit-id="stage3-summary"]', 'Expand PPO Training Curves &amp; Setup'],
     ['[data-edit-id="stage3-limits"]', '<strong>Training setup:</strong> 4-core parallel PPO (200k steps), top-mounted 5-ray LiDAR (±75°), single-pedestrian L-shaped blind corridor; Explained Var reaches 0.997 at convergence.'],
-    ['[data-edit-id="stage4-title"]', 'Step 4: Anti-Spill Wheeled Blind-Corner Benchmark &amp; Dual-Constraint PPO-Lagrangian Paper (Under Review at IEEE RA-L)'],
-    ['[data-edit-id="stage4-desc"]', 'Consolidates Steps 1–3 into the sole-author manuscript <strong><em>Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation</em></strong> (under review at <strong>IEEE Robotics and Automation Letters</strong>, Manuscript ID: <code>26-8010</code>; preprint archived on Zenodo). Built a reproducible MuJoCo 4.1 benchmark pairing a 3-DOF non-holonomic wheeled base, 3D raycast LiDAR, an upstream glass glance window, and a 2D damped-pendulum liquid-slosh oscillator, and proposed a dual-constraint PPO-Lagrangian controller with a 6-D bounded reflective occlusion-duration belief.'],
+    ['[data-edit-id="stage4-title"]', 'Core Milestone: Anti-Spill Wheeled Blind-Corner Benchmark &amp; Dual-Constraint PPO-Lagrangian Paper (Under Review at IEEE RA-L)'],
+    ['[data-edit-id="stage4-desc"]', 'Consolidates the prior diagnosis, classical baseline, and RL pilot into the sole-author manuscript <strong><em>Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation</em></strong> (under review at <strong>IEEE Robotics and Automation Letters</strong>, Manuscript ID: <code>26-8010</code>; preprint archived on Zenodo). Built a reproducible MuJoCo 4.1 benchmark pairing a 3-DOF non-holonomic wheeled base, 3D raycast LiDAR, an upstream glass glance window, and a 2D damped-pendulum liquid-slosh oscillator, and proposed a dual-constraint PPO-Lagrangian controller with a 6-D bounded reflective occlusion-duration belief.'],
+    ['[data-edit-id="stage4-fig-caption"]', 'Closed-loop architecture: MuJoCo 4.1 anti-spill blind-corner benchmark → 6-D bounded reflective occlusion-duration belief → dual-multiplier PPO-Lagrangian → smoothed diff-drive actuation (20 Hz).'],
+    ['[data-edit-id="stage4-ongoing"]', '<strong>Current Scope &amp; Ongoing Refinement:</strong> This manuscript establishes the first closed-loop milestone under geometric ray visibility, a single-corridor topology, and a 2D damped-pendulum slosh model; ongoing work incorporates reviewer feedback, recurrent/safety-filter baselines, real RGB-D perception, and denser multi-pedestrian layouts.'],
     ['[data-edit-id="stage4-note"]', '<strong>600-Rollout Paired Benchmark Takeaways:</strong> Across 3 training seeds × 50 unseen test episodes per method, our controller cuts peak liquid slosh by 54.7% vs. unconstrained PPO (41.37° → 18.73°); significantly outperforms 4-frame stacking on clearance (0.96 m vs. 0.88 m), peak slosh (18.73° vs. 21.64°), spill violations (45.33% vs. 60.67%, all <em>p</em> &lt; 0.001), and pedestrian collisions (2.67% vs. 6.67%, <em>p</em> = 0.014); and cuts cross-seed success-rate and travel-time variance by &gt;2× and 5.75× vs. memoryless constrained RL. A single-seed belief ablation further shows corridor-bounded reflection eliminates the 22.0% collision failure caused by naive unbounded extrapolation when occluded pedestrians reverse direction.'],
     ['[data-edit-id="sim-v10-caption"]', '26.3s log replay · Left: 3D belief &amp; trajectory reconstruction | Right: Raw MuJoCo RGB-D view (Ch.1 Multi-person occlusion 1× · Ch.2 Local detour &amp; terminal stop 2×)'],
     ['[data-edit-id="sim-v10-de-note"]', 'Exploratory cluster bootstrap (3 behavior clusters, 10,000 resamples, seed 931): E − D elapsed time mean +1.075s (95% CI [-0.300, 3.525]), waiting mean +0.588s (95% CI [0.000, 0.993]). Under identical RGB-D perception and velocity sampling, Method E reduces ID switches at a modest wait-time cost; findings are scoped to this controlled prototype.'],
     ['[data-edit-id="sim-v10-pilot-note"]', 'Independent 8-person scene (7 static background actors + 1 main dynamic actor, A* static route &amp; wheel-speed feedback): before the fix, all three seed-850 cases timed out at 40.05s. Adding low-speed approach candidates (0.03 / 0.06 / 0.10 m/s) and stop-deceleration prediction—without relaxing the 0.12 risk threshold or &lt;0.12m, &lt;0.04m/s (0.45s) stop criteria—resolved 6/6 cases. Each episode still records 1 near-miss (&lt;0.20m), exposing the manual-tuning ceiling of heuristics and motivating the RL transition in Stage 03 below.'],
     ['[data-edit-id="sim-v10-limits-list"]', '<li>Uses controlled cyan marker detection rather than general open-world pedestrian detection or appearance Re-ID.</li><li>Assumes ideal localization/calibration; 7 background actors in Pilot L are scripted static obstacles.</li><li>Risk scores are uncalibrated heuristics (not true collision probabilities); Constrained RL and real-hardware transfer are not yet integrated.</li>'],
     ['[data-edit-id="sim-v10-roadmap-list"]', '<li><strong>v10 Frozen Audit + v26 Interactive Showcase:</strong> 38 unit tests, 47 playback/scene checks, and 2,518 zero-diff recomputed control frames remain strictly frozen from the underlying benchmark logs, now paired with the upgraded v26 interactive 3D restaurant showcase for frame-by-frame occlusion inspection.</li><li><strong>Transition to Stage 03 (Completed Pilot):</strong> The &lt;0.20m near-misses and heuristic tuning ceiling uncovered here directly motivated the data-driven PPO safety pilot in Stage 03 (MuJoCo 4.1) below.</li><li><strong>MPhil Deepening:</strong> Replace controlled color markers with YOLO/open-vocab detectors and systematically evaluate RGB-D + explicit occlusion-duration + PPO-Lagrangian policies on unseen multi-pedestrian restaurant layouts.</li>'],
-    ['[data-edit-id="teaser-product-title"]', 'From Sim to Real: Wheeled Delivery Chassis &amp; Sim2Real Roadmap'],
-    ['[data-edit-id="teaser-product-desc"]', 'Exploring a practical wheeled food-delivery form factor tailored to table-aligned serving and anti-spill smooth motion, with Sim2Real real-world validation planned for the next graduate research &amp; venture phase.'],
+    ['[data-edit-id="teaser-product-title"]', 'From Simulation to Physical Spaces: Perception, Chassis &amp; Sim2Real Evolution'],
+    ['[data-edit-id="teaser-product-desc"]', 'While the current RA-L manuscript completes the first controlled simulation loop, bridging into dependable real-world service spaces requires tackling three concrete next steps:'],
+    ['[data-edit-id="s2r-1-title"]', 'Noisy RGB-D Occlusion Perception'],
+    ['[data-edit-id="s2r-1-desc"]', 'Replace geometric ray visibility with lightweight RGB-D detection and tracking to test 6-D occlusion-belief robustness under depth noise, missed detections, and ID switches.'],
+    ['[data-edit-id="s2r-2-title"]', 'Dense Crowds &amp; Richer Layouts'],
+    ['[data-edit-id="s2r-2-desc"]', 'Expand from a single corridor to bidirectional multi-pedestrian intersections and cluttered dining layouts, adding recurrent (GRU) and safety-filter (CBF-QP) comparisons.'],
+    ['[data-edit-id="s2r-3-title"]', 'Wheeled Prototype &amp; Sim2Real Validation'],
+    ['[data-edit-id="s2r-3-desc"]', 'Advance table-aligned anti-spill wheeled chassis design with domain randomization and IMU slosh calibration toward physical indoor deployment.'],
     ['[data-edit-id="teaser-product-detail"]', 'I am actively exploring the mechanical form factor for a <strong>wheeled indoor restaurant food-delivery robot</strong>—focusing on table-aligned tray ergonomics, low-jerk anti-spill motion constraints, and safe human-robot clearance in narrow aisles. While the current phase validates occlusion-aware safe navigation rigorously in high-fidelity MuJoCo simulation, the next phase—spanning <strong>graduate research and research-to-product translation</strong>—will focus on wheeled prototype selection and <strong>Sim2Real real-world validation</strong> to bring safe embodied navigation into everyday dining spaces.'],
     ['[data-edit-id="stage1-title"]', 'Step 1: Failure-Boundary Diagnosis — CoRL 2025 Repro &amp; Temporary Occlusion Stress Test'],
     ['[data-edit-id="stage1-desc"]', 'To quantitatively test how state-of-the-art safe navigation degrades under partial observability, I reproduced all 4 official checkpoints of <strong>GenSafeNav (Yao et al., CoRL 2025)</strong> on a local RTX 4060 (1,000 episodes), then injected static partitions and 1.5s intermittent pedestrian occlusion into the 98.0% SOTA model (300 episodes). Collisions spiked 8× (2.0% → 16.0%) and trajectory intrusions jumped 2.9×, pinpointing the lack of explicit occlusion memory and visibility modeling—and directly motivating the 3D restaurant baseline in Step 2.'],
@@ -19861,9 +20196,10 @@ body[data-view-mode="classic"] .room3d-root {
     ['[data-edit-id="about-origin"]', 'Starting from <span class="em">Heyuan, Guangdong</span>, I studied and traveled further step by step—seeing city lights for the first time in high school and riding high-speed trains in university—<span class="mark">gradually realizing how much bigger the world is than I imagined</span>.'],
     ['[data-edit-id="about-character"]', 'Easygoing yet warm, I enjoy both lively conversations and quiet solo focus—debugging code, shipping a working prototype, wandering an unfamiliar street, or playing a clutch match all make my day.'],
     ['[data-edit-id="about-ai-start"]', 'Entering university in 2023 right at the dawn of the <span class="em">AI era</span>, watching ChatGPT, Claude, and Cursor emerge one after another, I knew I was standing beside a new river—and had to dive in.'],
-    ['[data-edit-id="about-embodied"]', 'From intelligent traffic signal control to internal AI operations platforms and enterprise AI visual inspection, one conviction keeps growing stronger: <span class="mark">beyond chat windows on screens, I want to help bring AI into real physical spaces as dependable service robots for everyday households.</span>'],
-    ['[data-edit-id="about-current"]', 'Today in Shenzhen, I work on frontline AI deployment at Beidou Institute while exploring service robot products and occlusion-aware safe visual navigation.'],
-    ['[data-edit-id="about-ending"]', 'Still on the road—<span class="em">never standing still, moving forward every day.</span>'],
+    ['[data-edit-id="about-explorer"]', 'If one word defines me, it is <span class="em">Explorer</span>—driven by an enduring curiosity about unfamiliar knowledge, places, cultures, and how real industries work. Over the past few years, I deliberately stepped into <span class="mark">manufacturing, tech startups, and state-owned enterprises</span> as a project management intern to see how operations run on the ground, while experimenting across disciplines—from <strong>AI + Transportation</strong>, <strong>AI + Finance</strong>, and <strong>AI + Education</strong> to <strong>AI + New Media</strong>—each crossover sharpening my map of the world.'],
+    ['[data-edit-id="about-embodied"]', 'Across all these explorations, one direction has grown clearest: <span class="em">Embodied AI</span>. From a broader societal and era-level perspective, a growing global consensus across research and industry holds that AI\'s next frontier lies beyond digital screens and inside the physical world—and amid demographic shifts, rising labor constraints, and growing demand for dependable real-world services, Embodied AI is widely seen as a defining wave reshaping productivity and everyday life. <span class="mark">Where this era\'s momentum meets my own curiosity, I want to help bring AI into physical spaces as trustworthy service robots for everyday households.</span>'],
+    ['[data-edit-id="about-current"]', 'Today in Shenzhen, I work on frontline AI vision deployment at Beidou Institute while advancing occlusion-aware safe visual navigation for indoor delivery robots.'],
+    ['[data-edit-id="about-ending"]', 'As an explorer, I am still on the road—<span class="em">pushing the boundaries of both myself and the world, never standing still.</span>'],
     ['[data-edit-id="exp-title"]', 'Internships &amp; <span class="accent">Campus Experience</span>'],
     ['[data-edit-id="exp-intro"]', 'Not a checklist—each role brought me closer to real-world operations, cross-functional teams, and reliable delivery.'],
     ['[data-edit-id="exp-beidou-role"]', 'Project Manager Intern (AI Vision &amp; Deployment)'],
@@ -19937,7 +20273,8 @@ body[data-view-mode="classic"] .room3d-root {
     '项目推进': 'Project Delivery',
     '交付验收': 'QA & Acceptance',
     'SOP 沉淀': 'SOP Authoring',
-    '人工审核边界': 'Human-in-the-Loop',
+    '人机协同与审核边界': 'Human-in-the-Loop',
+    '统计检验与基准评估': 'Statistical Evaluation & Benchmarks',
     '中文简历': 'Chinese Resume',
     'PDF · 个人简历': 'PDF · Chinese',
     '英文 CV': 'English CV',
@@ -20408,10 +20745,14 @@ body[data-view-mode="classic"] .room3d-root {
     '· 综测排名：': '· Rank: ',
     '荣誉：国家级大创结项 · 中国国际大学生创新大赛省级奖项 · 软件著作权 1 项': 'Honors: National Innovation Program · Provincial Contest Award · 1 Software Copyright',
     '语言：CET-6 · IELTS 6.0': 'Languages: CET-6 · IELTS 6.0',
+    '论文': 'Paper',
+    'IEEE RA-L 在审（独立一作）': 'IEEE RA-L Under Review (Sole Author)',
     '滚轮缩放 · 拖拽平移 · 点击城市打开 3D 相册': 'Scroll to Zoom · Drag to Pan · Click City for 3D Album',
     '走过中国 7 省 14 城，从北方的海风到西南的夜色，每一处坐标都留着一段路上的记忆。': '7 provinces, 14 cities across China—from northern sea breezes to southwestern twilight, each pin marks a memory on the road.',
     '03 ABOUT · 几句话关于我': '03 ABOUT · A FEW WORDS',
-    '从广东河源一路走到华师与深圳，性格温和但不慢热，喜欢和人聊天，也享受一个人把想法跑通的安静时刻。2023 年赶上 AI 时代开端，如今正一边在北斗院推动 AI 落地一线业务，一边探索具身智能与服务机器人——': 'From Heyuan, Guangdong to SCNU and Shenzhen—easygoing yet driven, enjoying both great conversations and quiet deep work. Starting at the dawn of the AI era in 2023, I now deploy frontline AI at Beidou Institute while exploring Embodied AI and service robots—',
+    '从广东河源一路走到华师与深圳，我把自己看作一名 ': 'From Heyuan, Guangdong to SCNU and Shenzhen, I see myself as an ',
+    '——带着好奇心走进制造业、互联网与央国企一线担任项目经理实习生，也跨界探索 AI+交通、AI+金融、AI+教育、AI+自媒体与具身智能。当全球产业与社会正共同走向“让 AI 进入物理世界”的时代浪潮，我一边在北斗院推动 AI 落地，一边深耕服务机器人安全导航——': '—stepping into manufacturing, internet tech, and SOEs as a PM intern while exploring AI across transportation, finance, education, new media, and Embodied AI. Amid the global shift toward bringing AI into the physical world, I deploy frontline AI at Beidou Inst. and advance safe robot navigation—',
+    '不断探索自身与世界的边界，步履不停。': 'constantly pushing the boundaries of myself and the world.',
     '步履不停，每天都在向前。': 'never standing still, moving forward every day.',
     '02 NOW · 此刻正在推进': '02 NOW · BUILDING',
     '央企一线 AI 落地：': 'Enterprise AI Deployment: ',
@@ -20463,7 +20804,12 @@ body[data-view-mode="classic"] .room3d-root {
     '成功率 / 碰撞率': 'Success / Collision',
     '耗时 +9.1%': 'Time +9.1%',
     '查看 3D 视频与收敛曲线 →': 'View 3D Video & Curves →',
-    '具身智能安全视觉导航与三阶段仿真研究': 'Embodied AI Safe Visual Navigation (3-Stage Study)',
+    '具身智能安全视觉导航与 IEEE RA-L 在审独立论文': 'Embodied AI Safe Visual Navigation & IEEE RA-L Manuscript',
+    '轮式防洒盲区导航基准与双约束 PPO-Lagrangian': 'Anti-Spill Wheeled Benchmark & Dual PPO-Lagrangian',
+    'CURRENT MILESTONE · IEEE RA-L 在审独立论文 (26-8010)': 'CURRENT MILESTONE · IEEE RA-L UNDER REVIEW (26-8010)',
+    'Zenodo 预印本 (DOI) ↗': 'Zenodo Preprint (DOI) ↗',
+    'GitHub 基准 ↗': 'GitHub Benchmark ↗',
+    '经典页详情 →': 'Classic Details →',
     'Stage 1-2 仓库 ↗': 'Stage 1–2 Repo ↗',
     'Stage 3 仓库 ↗': 'Stage 3 Repo ↗',
     '查看具身安全导航研究 ↓': 'Explore Embodied Navigation ↓',
@@ -20474,7 +20820,7 @@ body[data-view-mode="classic"] .room3d-root {
     '证据完整性基准': 'Evidence Integrity Dimensions',
     ' 条': ' Traces',
     '基于美国 SEC Company Facts 公开财务数据构建 Python 评测基准，采集分析 132 条 LLM 推理轨迹，从 5 个维度系统评测间接提示词注入对 AI 审计证据链完整性的影响。': 'Built a Python benchmark on US SEC Company Facts data analyzing 132 LLM inference traces across 5 dimensions under indirect prompt injection.',
-    '聚焦「室内轮式送餐机器人在行人临时遮挡下的安全视觉导航」三阶段递进实验（CoRL 2025 压测 · MuJoCo v26 交互演示 · MuJoCo 4.1 3D RL 先导）与 7 个精选研究与产品项目，可在此体验交互仿真并直达开源仓库。': 'Three-stage safe visual navigation research for wheeled indoor food-delivery robots (CoRL 2025 stress test · MuJoCo v26 interactive demo · MuJoCo 4.1 3D RL pilot) plus 7 selected research & product projects.'
+    '聚焦「室内轮式送餐机器人在行人临时遮挡下的安全视觉导航」，核心成果已收束为 IEEE RA-L 在审独立论文（600 局防洒盲区基准），并完整保留前期三步递进实验与 7 个精选项目。': 'Safe visual navigation for wheeled indoor food-delivery robots—featuring a sole-author IEEE RA-L manuscript (600-rollout anti-spill benchmark), prior three-step evolution, and 7 selected projects.'
   };
 
   function translateTextNodes(rootEl, toEn) {
