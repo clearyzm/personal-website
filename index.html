@@ -17070,7 +17070,7 @@ body[data-view-mode="classic"] .room3d-root {
                 '</div>' +
                 '<div class="tv-screen-shell">' +
                   '<video id="tvVideoPlayer" class="tv-video-el" controls playsinline preload="metadata" src="./media/video3.mp4"></video>' +
-                  '<div id="tvFallbackOverlay" class="tv-fallback-overlay">' +
+                  '<div id="tvFallbackOverlay" class="tv-fallback-overlay is-hidden">' +
                     '<div id="tvFallbackCh" style="font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.14em;color:#93C5FD;">科普放映角 · CH 01</div>' +
                     '<div id="tvFallbackTitle" style="font-family:var(--font-serif);font-size:1.15rem;font-weight:600;">杰文斯悖论</div>' +
                     '<p style="font-size:0.76rem;color:#CBD5E1;max-width:290px;line-height:1.6;">视频信号待接入 · 对应视频文件上传至站点媒体目录后将自动在此播放。</p>' +
@@ -19471,9 +19471,13 @@ body[data-view-mode="classic"] .room3d-root {
         var title = btn.getAttribute('data-tv-title');
         if (fbCh) fbCh.textContent = '科普放映角 · CH 0' + idx;
         if (fbTitle) fbTitle.textContent = title;
-        overlay.classList.remove('is-hidden');
+        overlay.classList.add('is-hidden');
         videoEl.src = src;
         videoEl.load();
+        var playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {});
+        }
       });
     });
   };
