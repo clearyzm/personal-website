@@ -1109,14 +1109,13 @@ section[id] {
   overflow: hidden;
   background: #121110;
   border: 1px solid var(--line-strong);
-  aspect-ratio: 16 / 9;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
 }
 
 .sim-v10-video-frame video {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   display: block;
   background: #121110;
 }
@@ -1492,16 +1491,16 @@ section[id] {
   border-radius: 12px;
   overflow: hidden;
   background: #121110;
-  aspect-ratio: 16 / 9;
   margin: 0.7rem 0;
   border: 1px solid var(--line-strong);
 }
 
 .drawer-v10-video-wrap video {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   display: block;
+  background: #121110;
 }
 
 .drawer-v10-fallback {
@@ -8197,8 +8196,8 @@ body[data-view-mode="classic"] .room3d-root {
         </div>
         <div class="sim-v10-ch-copy" id="simV10ChapterCopy" aria-live="polite">行人走进隔断前，根据最后几帧画面预估他可能横穿的位置。</div>
         <div class="sim-v10-legend">
-          <span class="sim-v10-legend-item"><i class="sim-v10-dot blue" style="background:#c04325"></i><span>红线：行人实际轨迹</span></span>
-          <span class="sim-v10-legend-item"><i class="sim-v10-dot amber"></i><span>橙色虚线：预计横穿位置</span></span>
+          <span class="sim-v10-legend-item"><i class="sim-v10-dot blue" style="background:#06b6d4"></i><span>青色波纹：视觉定位</span></span>
+          <span class="sim-v10-legend-item"><i class="sim-v10-dot amber"></i><span>琥珀色椭圆：协方差预测范围</span></span>
           <span class="sim-v10-legend-item"><i class="sim-v10-dot green"></i><span>右侧 RGB-D 参与控制 · 人物真值仅用于回放评估</span></span>
         </div>
       </div>
@@ -20536,8 +20535,8 @@ body[data-view-mode="classic"] .room3d-root {
     '0:04 · 留出刹车距离': '0:04 · Keep Braking Room',
     '03 让行与起步': '03 Yield & Resume',
     '0:07 · 重新看到行人': '0:07 · Reacquire Pedestrian',
-    '红线：行人实际轨迹': 'Red: Actual Pedestrian Path',
-    '橙色虚线：预计横穿位置': 'Amber Dashed: Estimated Crossing',
+    '青色波纹：视觉定位': 'Cyan Ripple: Visual Localization',
+    '琥珀色椭圆：协方差预测范围': 'Amber Ellipse: Covariance Forecast',
     '右侧 RGB-D 参与控制 · 人物真值仅用于回放评估': 'Right RGB-D Controls · GT Eval-Only',
     'FRESH PAIRED TRIALS · 12 组新场景': 'FRESH PAIRED TRIALS · 12 CONDITIONS',
     '制动 + 侧看全部达标 · 0 碰撞': 'Brake + Look All Arrived · 0 Collisions',

@@ -31,10 +31,41 @@ function trace(r,i){
  function path(k,color){
  c.beginPath();c.strokeStyle=color;c.lineWidth=3;for(let j=0;j<=idx;j++)c.lineTo(X(fs[j][k]),Y(fs[j][k+1]));c.lineTo(X(pos(k)),Y(pos(k+1)));c.stroke()
  }
+ // Ground-plane estimates of the first track, in the same coordinates as the trajectory.
+ // No lookup by ground-truth pedestrian ID. Preserve the last estimate across re-identification.
+ const hist=RADAR[key(r)+'_'+m.method],q=hist[idx];
+ c.save();c.beginPath();c.rect(0,32,440,330);c.clip();
+ if($('uncert').checked&&q){
+  let [lx,ly,mx,my,xx,xy,yy,age]=q;
+  const a=1600*xx,b=-1400*xy,d=1225*yy,l=Math.hypot(a-d,2*b),theta=.5*Math.atan2(2*b,a-d);
+  const rx=Math.sqrt(Math.max(0,(a+d+l)*.5)),ry=Math.sqrt(Math.max(0,(a+d-l)*.5));
+  for(let p of [2,1]){
+   c.beginPath();c.ellipse(X(mx),Y(my),p*rx,p*ry,theta,0,2*Math.PI);
+   c.fillStyle=p===1?'#e8a43821':'#eba23612';c.fill();c.strokeStyle=p===1?'#ce842687':'#bc710fd0';c.lineWidth=1.7;c.stroke()
+  }
+  c.strokeStyle='#b87718';c.lineWidth=1.3;c.setLineDash([3,4]);c.beginPath();c.moveTo(X(lx),Y(ly));c.lineTo(X(mx),Y(my));c.stroke();c.setLineDash([]);
+  dot(mx,my,'#bd7719',.12);dot(mx,my,'#fffdf0',.065)
+ }
+ if($('halo').checked){
+  for(const off of [0,.5]){
+   const f=(tm/1.75+off)%1,rad=.46+1.05*f;
+   c.globalAlpha=(1-f)*Math.min(1,f/.18);
+   c.beginPath();c.ellipse(X(pos(1)),Y(pos(2)),rad*40,rad*35,0,0,Math.PI*2);
+   c.fillStyle='#00ab9019';c.fill();c.lineWidth=1.8;c.strokeStyle='#00806e';c.stroke()
+  }
+  c.globalAlpha=1;c.strokeStyle='#00806e';c.lineWidth=1.6;
+  c.beginPath();c.ellipse(X(pos(1)),Y(pos(2)),.43*40,.43*35,0,0,Math.PI*2);c.stroke()
+ }
+ c.restore();
  path(9,'#db7146');path(1,'#007763');
  if(f[8]>0){c.strokeStyle='#b87718';c.lineWidth=1.8;c.setLineDash([4,5]);c.beginPath();c.moveTo(X(f[8]),Y(-1));c.lineTo(X(f[8]),Y(3));c.stroke();c.setLineDash([])}
  for(let j=11;j<25;j+=2)dot(pos(j),pos(j+1),'#a6b5ae',.23);
  dot(pos(9),pos(10),'#cc5122',.25);dot(pos(1),pos(2),'#006655',.34);
+ if($('uncert').checked&&q){
+   dot(q[0],q[1],'#ffffff',.126);dot(q[0],q[1],'#167cba',.089);
+   c.fillStyle='#75430a';c.font='600 13px sans-serif';c.textAlign='right';
+   c.fillText('T1  ·  '+L('距上次观测 ','last seen ')+fmt(q[7])+' s'+L('',' ago'),426,24);c.textAlign='left'
+ }
  c.fillStyle='#fff';c.fillRect(X(pos(1))-5,Y(pos(2))-3,10,6);
  if(end&&m.collision){c.beginPath();c.arc(X(pos(1)),Y(pos(2)),25,0,2*Math.PI);c.strokeStyle='#b8431c';c.lineWidth=3;c.stroke()}
  c.font='600 14px sans-serif';c.fillStyle='#304f44';c.fillText(end?L('回合结束','Episode ended'):f[7]?L('侧向观察','Side view'):f[6]?L('目标检出 · 评估匹配','Target matched'):L('目标未检出 · 评估匹配','No target match'),15,24);
@@ -57,6 +88,8 @@ function setup(){
  $('cards').innerHTML=group.map((r,i)=>'<article class="card"><h3>'+L(...names[r.result.method])+'<span id="state'+i+'"></span></h3><canvas aria-label="运动轨迹与速度" id="map'+i+'" width="880" height="888"></canvas><div class="read"><strong id="read'+i+'"></strong><span id="gap'+i+'"></span></div></article>').join('');seek(t)
 }
 function openCase(k,a){vid.pause();current=k;$('cases').value=current;t=a;setup()}
+$('turn').onclick=()=>openCase('2852_turn_cross',3.90);
+$('halo').onchange=$('uncert').onchange=paint;
 $('cases').onchange=e=>openCase(e.target.value,0);
 $('fresh').onclick=()=>openCase('2951_return_cross',8.676);$('cross').onclick=()=>openCase('2852_turn_cross',4.50);$('meet').onclick=()=>openCase('2852_turn_cross',8.148);
 $('reverse').onclick=()=>openCase('2811_reverse',11.10);$('end').onclick=()=>seek(limit);
