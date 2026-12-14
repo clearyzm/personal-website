@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Occlusion Studio · MuJoCo  |  让行与恢复通行</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="inspector.css">
+<header><nav><a href="#start" class="brand"><i>◈</i> OCCLUSION STUDIO</a><a class="desktop" href="#decision" data-en="Braking">制动决策</a><a class="desktop" href="#replay" data-en="Trajectories">轨迹对照</a><a class="desktop" href="#vision" data-en="Side view">侧向观察</a><button id="lang">EN</button><a class="green" href="#test" data-en="Results ↘">实验结果 ↘</a></nav></header>
+<main id="start">
+<div class="intro"><div><small>MUJOCO 3.3.7　 /　 RGB-D　 /　 30</small>
+<h1 data-en="Braking before the pedestrian reappears">行人还在盲区，机器人先减速。</h1></div>
+<p data-en="A customer doubles back behind a partition. A delivery robot uses earlier observations to keep room for braking.">顾客在餐厅隔断后折返，又突然横穿。送餐机器人能否利用刚才看到的轨迹，提前留出停车空间？</p></div>
+<div class="hero">
+<div class="player"><div class="screen"><video id="video" muted playsinline controls preload="metadata" poster="poster.jpg" src="demo.mp4"></video><button id="watch" data-en="▶　Play case 2852">▶　观看让行过程</button></div>
+<div class="bar" id="vtools" hidden><button id="pause" aria-label="播放或暂停">▶</button><span id="time">0.00 / 22.67</span><input id="seek" aria-label="播放进度" type="range" value="0" max="22.666" step=".001"><select aria-label="播放速度" id="rate"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="expand" data-en="Full">全屏</button></div></div>
+<aside><small data-en="01　 /　 DEVELOPMENT CASE　2852">01　 /　 开发案例　2852</small><h2 data-en="A closer look at the stop">它在什么时候让行？</h2>
+<p data-en="The cutaway shows both sides of the wall. The robot only receives image measurements and a known static map.">左侧三维剖视图能看见隔断两边。机器人从右侧相机获取行人测量，结合已知地图选择速度。</p><div id="chapters"></div><a href="#decision" id="labLink" data-en="Compare seven speeds at 4.50 s ↓">4.50 秒，逐个比较七档速度 ↓</a>
+<div class="numbers"><div><b>21.15 s</b><span data-en="Arrival">到达时间</span></div><div><b>0.759 m</b><span data-en="Min. person gap">人机最小间距</span></div></div>
+<p class="note" data-en="One braking run. No collision or near miss. The minimum gap to a wall was 0.290 m.">本例未触发碰撞或近失。与静态隔断的最小间距为 0.290 m。</p></aside></div>
+<div class="legend29"><span data-en="Teal rings · Robot position">青色波纹 · 机器人位置</span><span data-en="Blue dot · Last measurement">蓝点 · 最近观测</span><span data-en="Amber contours · 1.5 s forecast (1σ / 2σ)">琥珀双环 · 1.5 秒后的位置预测（1σ / 2σ）</span><span data-en="Red · Actual path for evaluation">红线 · 行人实迹，仅供评估</span></div>
+<section id="decision">
+<small data-en="01B　 /　 DECISION INSPECTOR　 ·　 2852 BRAKE">01B　 /　 逐帧决策　 ·　 2852 制动方案</small>
+<div class="headline"><h2 data-en="Why choose 0.600 instead of 0.765 m/s?">0.765 m/s 通过了风险检查，为什么还要减速？</h2><a class="green" href="#start" id="jumpBack" data-en="See this frame in the film ↗">回到视频看这一帧 ↗</a></div>
+<div class="inspector">
+<div class="dbar"><strong id="stamp"></strong><button data-f="16" data-en="2.40 s · Out of sight">2.40 s　遮挡中</button><button data-f="26" data-en="3.90 s · Turn">3.90 s　行人折返</button><button data-f="28" data-en="4.20 s · Planner">4.20 s　规划减速</button><button data-f="30" data-en="4.50 s · Brake">4.50 s　制动介入</button><input type="range" min="12" max="30" step="1" value="30" id="moment" aria-label="控制帧 / Control step"></div>
+<div class="interior">
+<div class="forecast"><div class="mapcaption"><b data-en="T1 · Motion hypotheses">T1 行人运动假设</b><span data-en="3 s horizon">向前预测 3 秒</span></div>
+<canvas id="paths" width="1040" height="890" aria-label="从最近观测到三种假设及候选速度的轨迹投影"></canvas>
+<div class="modekeys" id="modekeys"></div></div>
+<div class="choose"><div class="dtitle"><h3 data-en="Test a speed">选择一个候选速度</h3><button id="restore" data-en="Actual choice">看实际指令</button></div>
+<div id="speeds"></div>
+<div id="verdict" aria-live="polite"></div>
+<div class="brakeplot" id="meters"></div>
+<p class="note" id="reason"></p></div></div>
+</div>
+<p class="note" data-en="The robot plans along one fixed route. Select a speed for a 3 s projection, not a new trial. Lines show the depth-weighted mean of each sample group, which can extend beyond the room. The counts are samples, not probabilities. Stopping distance is measured to a line 1.30 m before the estimated crossing.">点击速度可查看固定路线上的 3 秒候选轨迹，不会改写实验结果。三条行人预测线各自表示一组样本经深度信息加权后的均值，可能延伸到室内范围以外。数字是样本数，不代表概率。可用距离量到预计横穿点前 1.30 米处的停车线。</p>
+</section>
+<div class="summary">
+<div><small data-en="FRESH TRIALS　/　BRAKING + LOOK">新场景配对测试　/　制动＋侧看</small>
+<h3 data-en="12 of 12 arrivals, with longer waits">12 组全部到达，平均等待有所增加</h3>
+<p class="note" data-en="Four new seeds × three scripts. These results are separate from case 2852. No real-world safety guarantee.">4 个新种子 × 3 种行为，不含上方开发案例。有限测试不能保证真实环境安全。</p></div>
+<div><small data-en="ARRIVALS">到达回合</small><b>8/12 → 12/12</b></div><div><small data-en="MEAN WAIT">平均等待</small><b>1.53 → 2.23 s</b></div><a class="green" href="#test" data-en="Inspect data">核对数据 ↓</a></div>
+<div class="pairfacts">
+<div><small data-en="01　RETURN AND CROSS · 4 CASES">01　折返横穿  ·  4 组</small><h3 data-en="Braking prevented the four observed overlaps.">顾客折返横穿，提前制动有用吗？</h3>
+<p data-en="The original planner recorded four collisions. With braking, all four runs finished. All four first overrides occurred on a missed frame. Three preceded the first re-detection.">原方案在 4 组中都触发了碰撞判据。加入制动后 4 组都到达了。4 组首次制动干预的当帧均未检出目标，其中 3 组的干预早于首次复检。</p>
+<a href="#replay" data-trial="return_cross" data-en="See the crossing · 2951 ↘">查看 2951 号案例的交会瞬间 ↘</a></div>
+<div><small data-en="02　WITHDRAW · 4 CASES">02　转身离开  ·  4 组</small><h3 data-en="What if the pedestrian has already left?">如果顾客已经走了呢？</h3>
+<p data-en="The original planner finished all four. Braking alone led to four timeouts at 30 s. All four runs finished after adding a side view to inspect the crossing.">原方案 4 组都能到达，只加制动却全部等到 30 秒超时。加入侧向观察，检查横穿区域后，4 组都恢复通行并到达。</p>
+<a href="#replay" data-trial="withdraw" data-en="Compare the three outcomes · 2951 ↘">对照 2951 号案例的三种结局 ↘</a></div>
+<div><small data-en="03　HESITATE · 4 CASES">03　二次停顿  ·  4 组</small><h3 data-en="Sometimes the simpler planner is enough.">行人犹豫时，简单方案也能通过。</h3>
+<p data-en="All three methods finished all four. In case 2951 the braking filter never overrode the planner. These small samples cannot establish safety equivalence.">三种方案在 4 组中都能到达。2951 号案例中，制动约束一次也没有改动指令。小样本不能证明各方法安全性相当。</p>
+<a href="#replay" data-trial="hesitate" data-en="See the pause · 2951 ↘">查看 2951 号案例的停顿过程 ↘</a></div>
+</div>
+<section id="replay"><small data-en="02　 /　 PAIRED TRAJECTORIES">02　 /　 运动轨迹对照</small><div class="headline"><h2 data-en="Same starting point, different decisions">同一个路口，机器人停在哪里？</h2><p data-en="Switch cases, scrub or step through each logged control cycle.">切换案例或拖动时间轴，逐次查看机器人发出的速度指令。</p></div>
+<div class="board"><div class="controls"><select id="cases" aria-label="实验案例"></select><button class="green" id="play">▶</button><button id="next" data-en="Step">单步</button><span id="clock"></span><input id="slider" aria-label="实验时间" type="range" min="0" step=".001"></div>
+<div class="layers"><label><input type="checkbox" checked id="halo"><span data-en="Robot pulses">机器人波纹</span></label><label><input type="checkbox" checked id="uncert"><span data-en="T1 · Last observation and forecast">T1 最近观测与预测双环</span></label><button id="turn" data-en="Pause at the turn · 3.90 s">看折返瞬间 · 3.90 s</button></div>
+<div class="pair" id="cards"></div>
+<div class="shortcuts"><button id="fresh" data-en="2951 · New case">2951 · 新场景</button><button id="cross" data-en="2852 · Before detection">2852 · 检出前限速</button><button id="meet" data-en="2852 · Crossing">2852 · 横穿时刻</button><button id="reverse" data-en="2811 · A second look">2811 · 侧向观察</button><button id="end" data-en="Final positions">查看终点</button></div>
+<p class="note" data-en="Evaluation view. Green shows the robot, orange the pedestrian and grey the others. Dashes mark the estimated crossing when monitored. Curves show measured speed over the full shared time axis. The vertical line marks replay time. Stopped traces retain the last pose.">评估视角中，绿色为机器人，橙色为目标行人，灰色为其余行人。橙色虚线为约束生效区域的预计横穿位置。下方曲线显示实测速度，竖线为当前时刻。回合结束后保留末帧。人物真值与完整曲线仅用于回放。</p></div></section>
+<p class="note" data-en="T1 is the first track, not a verified identity. A new detection can start a separate track. The blue dot is its last observation. Amber contours show the 1σ and 2σ covariance ellipses 1.5 s ahead, not safety zones.">T1 表示第一条跟踪记录。再次检出时可能另建轨迹，因此蓝点可能停留在原处。琥珀双环表示1.5 秒后位置预测的 1σ 和 2σ 协方差椭圆，不能用来划定安全边界。</p>
+<section id="vision"><small data-en="03　 /　 ACTIVE VIEW　 ·　 PILOT 2811">03　 /　 主动观察　 ·　 开发案例 2811</small><div class="headline"><h2 data-en="If the customer leaves, when can the robot go?">人已经走了，机器人怎么知道？</h2></div>
+<div class="dark"><div><h3 data-en="The brake-only robot timed out at 30 s.">只加制动约束，机器人等到了超时。</h3><p data-en="In this second experiment the robot changes its viewing angle while moving slowly. Three consecutive depth frames support an open crossing strip. It releases the extra restriction and arrives at 25.80 s.">换一个视角试试。机器人在低速时切换至侧向相机视角，连续三帧用深度检查横穿区域。确认指定采样点畅通后解除额外限制，25.80 秒到达。</p>
+<p class="note" data-en="One simulated RGB-D frame per cycle. An ideal instantaneous 41° turn at the same optical center. The images are logged RGB, with the depth test reported separately.">每次只取一帧 RGB-D。假设相机能在同一光心瞬时转动 41°。下图是对应的 RGB 日志，深度判断单独标注。</p></div><div id="shots"></div></div></section>
+<section id="test"><small data-en="04　 /　 EVIDENCE">04　 /　 配对实验</small><div class="headline"><h2 data-en="Did the robot cross safely and finish?">既要避开行人，也要送到终点。</h2><a id="download" href="runs.csv" download="runs.csv" data-en="Download records ↓">下载逐回合记录 ↓</a></div>
+<div class="board"><div class="shortcuts" id="tests"></div><p id="design"></p><div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<p id="result"></p><div id="matrix"></div><p class="note" data-en="Times include every episode. Early collisions can shorten both times. Collision means contact or evaluation envelope overlap. No safety equivalence claim. Only a small set of layout variants was tested.">均值包含全部回合，提前碰撞会缩短等待与结束时间。包络重叠或机器人接触都计为碰撞。场景变体和种子较少，不能据此认定安全等效。</p>
+<details><summary data-en="Experimental design and limitations">实验方法与限制</summary>
+<p data-en="Full predicts straight, stopped and returning motion. Brake adds a speed mask based on the last lateral approach, a 1.30 m stand-off and estimated stopping distance. Look turns the camera to inspect the crossing before releasing the mask. A missing detection alone cannot clear the crossing.">Full 将行人直行、停步和折返纳入预测。Brake 根据遮挡前的横向运动估计交会位置，预留 1.30 米，结合下一周期速度、反应延迟与制动距离限制可选动作。Look 在此基础上低速侧看，连续三帧确认指定区域可见且畅通时解除限制。一次漏检不能作为放行证据。</p>
+<p data-en="Known map, calibrated 480 × 360 RGB-D, controlled clothing colors, scripted pedestrians, ideal localization, speed planning on a fixed route. Logs are replayed with interpolated poses. The 3D cutaway uses decorative models. The forward screen is lowered in the cutaway for clarity. No hardware deployment or real-time browser physics.">已知地图、理想定位、标定 480 × 360 RGB-D、受控衣色检测、脚本行人，沿固定路线调速。仿真中使用差速轮驱动。网页插值回放日志，三维剖视图降低了前景隔断的展示高度，家具和人体造型用于说明。尚未验证真实硬件。</p>
+<p data-en="Risk score threshold 0.12, uncalibrated. Waiting below 0.05 m/s. A noncollision gap under 0.20 m counts as a near miss. Arrival requires less than 0.12 m to goal and speed under 0.04 m/s over three checks. Timeout 30 s.">风险分数阈值 0.12，未经概率校准。速度低于 0.05 m/s 计等待。非碰撞回合中间距小于 0.20 m 计近失。距目标小于 0.12 m 且速度低于 0.04 m/s，连续三次检查满足计到达。30 秒超时。</p><p data-en="Pulses locate the robot. The fan approximates visibility using four fixed partitions only. The film fades the forecast as the comparison begins. The maps retain the first track whenever logged.">波纹用于定位机器人。扇形只按四块静态隔断近似可见范围。视频切入制动对比时淡出预测环，逐帧对照保留日志中的 T1 估计。</p></details></div></section>
+<footer><span>OCCLUSION STUDIO　/　30</span><a href="archive/index.html" id="archive" data-en="Earlier experiments & 3D lab ↗">历史实验与三维探索 ↗</a><a href="#start" data-en="Top ↑">返回顶部 ↑</a></footer></main>
+<script src="data.js"></script><script src="motion.js"></script><script src="app.js"></script><script src="decisions.js"></script><script src="inspector.js"></script></html>

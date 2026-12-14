@@ -1103,6 +1103,46 @@ section[id] {
   gap: 0.65rem;
 }
 
+
+.go2-pilot-fold {
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface-card, rgba(255, 255, 255, 0.72));
+  margin-top: 1.1rem;
+  overflow: hidden;
+}
+[data-theme="dark"] .go2-pilot-fold {
+  background: rgba(15, 23, 42, 0.45);
+}
+.go2-pilot-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  user-select: none;
+}
+.go2-pilot-fold > summary::-webkit-details-marker { display: none; }
+.go2-pilot-fold > summary:hover { background: rgba(37, 99, 235, 0.04); }
+.go2-pilot-fold-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.go2-pilot-fold > article.go2-showcase-card {
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .sim-v10-video-frame {
   position: relative;
   border-radius: 16px;
@@ -6019,7 +6059,7 @@ body[data-view-mode="classic"] .room3d-root {
   color: #475569;
   background: #f8fafc;
 }
-.v29-studio-banner {
+.v30-studio-banner {
   margin: 0.9rem 0 1.1rem;
   padding: 1.25rem 1.35rem;
   border-radius: 18px;
@@ -6027,12 +6067,12 @@ body[data-view-mode="classic"] .room3d-root {
   border: 1px solid #cfe0d4;
   color: #1c4235;
 }
-[data-theme="dark"] .v29-studio-banner {
+[data-theme="dark"] .v30-studio-banner {
   background: linear-gradient(135deg, rgba(23, 110, 88, 0.16) 0%, rgba(16, 62, 50, 0.22) 100%);
   border-color: rgba(52, 211, 153, 0.28);
   color: #e2f5ec;
 }
-.v29-studio-kicker {
+.v30-studio-kicker {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
@@ -6041,33 +6081,33 @@ body[data-view-mode="classic"] .room3d-root {
   font-weight: 600;
   margin-bottom: 0.35rem;
 }
-[data-theme="dark"] .v29-studio-kicker {
+[data-theme="dark"] .v30-studio-kicker {
   color: #6ee7b7;
 }
-.v29-studio-title {
+.v30-studio-title {
   font-size: clamp(1.18rem, 2.2vw, 1.48rem);
   font-weight: 700;
   line-height: 1.35;
   margin: 0 0 0.45rem;
   color: inherit;
 }
-.v29-studio-desc {
+.v30-studio-desc {
   font-size: 0.86rem;
   line-height: 1.75;
   margin: 0 0 0.9rem;
   color: #35584b;
   max-width: 760px;
 }
-[data-theme="dark"] .v29-studio-desc {
+[data-theme="dark"] .v30-studio-desc {
   color: #cbd5e1;
 }
-.v29-studio-actions {
+.v30-studio-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
   margin-bottom: 0.75rem;
 }
-.v29-btn-primary {
+.v30-btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -6081,11 +6121,11 @@ body[data-view-mode="classic"] .room3d-root {
   transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
   box-shadow: 0 4px 12px rgba(23, 110, 88, 0.22);
 }
-.v29-btn-primary:hover {
+.v30-btn-primary:hover {
   background: #125846;
   transform: translateY(-1px);
 }
-.v29-btn-secondary {
+.v30-btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -6099,22 +6139,22 @@ body[data-view-mode="classic"] .room3d-root {
   text-decoration: none;
   transition: transform 0.18s ease, background 0.18s ease;
 }
-.v29-btn-secondary:hover {
+.v30-btn-secondary:hover {
   background: #ffffff;
   transform: translateY(-1px);
 }
-[data-theme="dark"] .v29-btn-secondary {
+[data-theme="dark"] .v30-btn-secondary {
   background: rgba(15, 23, 42, 0.55);
   border-color: rgba(110, 231, 183, 0.35);
   color: #d1fae5 !important;
 }
-.v29-studio-meta {
+.v30-studio-meta {
   font-size: 0.74rem;
   line-height: 1.6;
   color: #537262;
   margin: 0;
 }
-[data-theme="dark"] .v29-studio-meta {
+[data-theme="dark"] .v30-studio-meta {
   color: #94a3b8;
 }
 /* Stage 01 inline showcase & collapsible 2D concept sim */
@@ -7910,7 +7950,14 @@ body[data-view-mode="classic"] .room3d-root {
     <figcaption class="ral-fig-caption" data-edit-id="stage4-fig-caption">系统闭环架构：MuJoCo 4.1 轮式防洒盲区基准 → 6 维有界反射遮挡时长信念 → 双乘子 PPO-Lagrangian 约束策略 → 平滑差速控制（20 Hz 闭环）</figcaption>
   </figure>
 
-  <div class="go2-kpi-grid">
+  <div class="go2-video-wrap" style="margin: 14px 0 16px; border-radius: 14px; overflow: hidden; background: #0f172a; border: 1px solid var(--line-strong);">
+    <video id="ralWheeledVideo" loop muted playsinline controls preload="metadata" poster="./media/ral_benchmark_3way_poster.jpg" src="./media/ral_benchmark_3way.mp4" style="width:100%; height:auto; display:block;"></video>
+    <p class="go2-note" data-edit-id="stage4-vid-caption" style="margin:0; padding: 9px 14px; background: rgba(15,23,42,0.04); border-top: 1px solid var(--line-strong);">
+      MuJoCo 4.1 轮式送餐三路同屏实录：左（Unconstrained PPO）｜中（Safe+Slosh PPO-Lag 无记忆）｜右（Ours 遮挡时长信念 + 双约束 PPO-Lag），顶部实时显示速度 v、最小人机距离 Clr 与液体晃动角 Slosh。
+    </p>
+  </div>
+
+    <div class="go2-kpi-grid">
     <div class="go2-kpi">
       <div class="go2-kpi-label">行人碰撞率 (600 局配对)</div>
       <div class="go2-kpi-val highlight">2.67% (p = 0.014)</div>
@@ -8148,36 +8195,36 @@ body[data-view-mode="classic"] .room3d-root {
     </div>
   </div>
 
-  <!-- 具身智能仿真成果展台（MuJoCo RGB-D v29） -->
+  <!-- 具身智能仿真成果展台（MuJoCo RGB-D v30） -->
   <article class="embodied-card sim-showcase-card reveal" id="sim-results">
     <div class="research-focus-head">
-      <div class="editorial-kicker" style="margin-bottom: 0;">STAGE 02 · CLASSICAL BASELINE &amp; DIAGNOSTICS · MUJOCO RGB-D (v29 SHOWCASE)</div>
-      <span class="sim-v10-badge">v29 交互回放</span>
+      <div class="editorial-kicker" style="margin-bottom: 0;">STAGE 02 · CLASSICAL BASELINE &amp; DIAGNOSTICS · MUJOCO RGB-D (v30 SHOWCASE)</div>
+      <span class="sim-v10-badge">v30 交互回放</span>
     </div>
-    <h3 class="research-focus-title" data-edit-id="sim-results-title">第二步：MuJoCo 3D 室内餐厅 RGB-D 遮挡导航原型（v29）</h3>
+    <h3 class="research-focus-title" data-edit-id="sim-results-title">第二步：MuJoCo 3D 室内餐厅 RGB-D 遮挡导航原型（v30）</h3>
     <p class="research-focus-desc" data-edit-id="sim-results-desc">
-      针对第一步测出的遮挡碰撞问题，我在 MuJoCo 3.3.7 里搭了一个室内餐厅 RGB-D 导航原型（v29）。思路很直接：根据行人被隔断挡住前的轨迹预估横穿点，在选速时加入<strong>提前制动（Brake）</strong>和<strong>低速侧看 41°（Look）</strong>。12 组新场景配对测试里，到达数从 8/12 提到了 12/12，14,018 帧速度指令复算无偏差。但也看得出，靠固定路线和人工阈值调参很快会撞到天花板，所以后面转向了第三步的强化学习。
+      针对第一步测出的遮挡碰撞问题，我在 MuJoCo 3.3.7 里搭了一个室内餐厅 RGB-D 导航原型（v30）。思路很直接：根据行人被隔断挡住前的轨迹预估横穿点，在选速时加入<strong>提前制动（Brake）</strong>和<strong>低速侧看 41°（Look）</strong>。12 组新场景配对测试里，到达数从 8/12 提到了 12/12，14,018 帧速度指令复算无偏差。但也看得出，靠固定路线和人工阈值调参很快会撞到天花板，所以后面转向了第三步的强化学习。
     </p>
 
-    <div class="v29-studio-banner" aria-labelledby="occlusion-v29-title">
-      <div class="v29-studio-kicker">MuJoCo · OCCLUSION STUDIO v29 · 配对实验与 3D 回放</div>
-      <h4 class="v29-studio-title" id="occlusion-v29-title">4.50 秒限速，7.35 秒重新检出行人。</h4>
-      <p class="v29-studio-desc">以 2852 号案例为例：原方案在 8.148 秒就撞上了；加上提前制动后，行人在隔断后面还没露头，机器人就会先压低速度，等对方通过再起步，最终 21.15 秒到达，人机最小间距 0.759 米。</p>
-      <div class="v29-studio-actions">
-        <a class="v29-btn-primary" href="./occlusion-demo-v29/index.html" target="_blank" rel="noopener noreferrer">进入 3D 交互回放与配对实验 (v29) ↗</a>
-        <a class="v29-btn-secondary" href="./occlusion-demo-v29/index.html#replay" target="_blank" rel="noopener noreferrer">逐帧对照选速与轨迹 ↗</a>
+    <div class="v30-studio-banner" aria-labelledby="occlusion-v30-title">
+      <div class="v30-studio-kicker">MuJoCo · OCCLUSION STUDIO v30 · 配对实验与 3D 回放</div>
+      <h4 class="v30-studio-title" id="occlusion-v30-title">4.50 秒限速，7.35 秒重新检出行人。</h4>
+      <p class="v30-studio-desc">以 2852 号案例为例：原方案在 8.148 秒就撞上了；加上提前制动后，行人在隔断后面还没露头，机器人就会先压低速度，等对方通过再起步，最终 21.15 秒到达，人机最小间距 0.759 米。</p>
+      <div class="v30-studio-actions">
+        <a class="v30-btn-primary" href="./occlusion-demo-v30/index.html" target="_blank" rel="noopener noreferrer">进入 3D 交互回放与配对实验 (v30) ↗</a>
+        <a class="v30-btn-secondary" href="./occlusion-demo-v30/index.html#replay" target="_blank" rel="noopener noreferrer">逐帧对照选速与轨迹 ↗</a>
       </div>
-      <p class="v29-studio-meta">另外跑了 12 组新场景配对测试：原方案到达 8/12，制动加侧看到达 12/12，平均等待从 1.53 秒增加到 2.23 秒（已知地图 + 受控衣色，仅作小样本验证）。</p>
+      <p class="v30-studio-meta">另外跑了 12 组新场景配对测试：原方案到达 8/12，制动加侧看到达 12/12，平均等待从 1.53 秒增加到 2.23 秒（已知地图 + 受控衣色，仅作小样本验证）。</p>
     </div>
 
     <div class="sim-v10-hero">
       <div class="sim-v10-video-col">
         <div class="sim-v10-video-frame" id="simV10VideoWrap">
-          <video id="simV10Video" controls playsinline muted loop preload="metadata" poster="./occlusion-demo-v29/poster.jpg" src="./occlusion-demo-v29/demo.mp4"></video>
+          <video id="simV10Video" controls playsinline muted loop preload="metadata" poster="./occlusion-demo-v30/poster.jpg" src="./occlusion-demo-v30/demo.mp4"></video>
           <div class="sim-v10-video-fallback is-hidden" id="simV10Fallback">
             <span class="sim-v10-fb-kicker">STAGE 02 · MUJOCO RGB-D · 22.7s LOG REPLAY</span>
             <strong class="sim-v10-fb-title">演示视频待同步至站点媒体目录</strong>
-            <span class="sim-v10-fb-sub">上传 ./occlusion-demo-v29/demo.mp4 与 poster.jpg 后即可自动播放，也可点上方入口看完整回放。</span>
+            <span class="sim-v10-fb-sub">上传 ./occlusion-demo-v30/demo.mp4 与 poster.jpg 后即可自动播放，也可点上方入口看完整回放。</span>
           </div>
         </div>
         <div class="sim-v10-chapters" role="group" aria-label="演示视频章节跳转">
@@ -8339,9 +8386,9 @@ body[data-view-mode="classic"] .room3d-root {
             </ul>
           </div>
           <div class="sim-v10-limit-box">
-            <div class="sim-v10-limit-title">VERIFICATION &amp; EVOLUTION · v29 审计与向 Stage 03 演进</div>
+            <div class="sim-v10-limit-title">VERIFICATION &amp; EVOLUTION · v30 审计与向 Stage 03 演进</div>
             <ul class="sim-v10-limit-list" data-edit-id="sim-v10-roadmap-list">
-              <li><strong>14,018 帧零误差复算：</strong>汇总了 42 个场景条件、102 条日志（90 条新增 + 12 条基准对照），用保存的观测重算 14,018 帧速度指令，最大偏差为 0（完整回放和 <code>runs.csv</code> 在 v29 展台里）。</li>
+              <li><strong>14,018 帧零误差复算：</strong>汇总了 42 个场景条件、102 条日志（90 条新增 + 12 条基准对照），用保存的观测重算 14,018 帧速度指令，最大偏差为 0（完整回放和 <code>runs.csv</code> 在 v30 展台里）。</li>
               <li><strong>转向 Stage 03（已完成先导）：</strong>固定路线调速加上人工设阈值，换个复杂场景就很难调，所以顺着这个问题在下方 Stage 03（MuJoCo 4.1）里改成了 PPO 学习策略。</li>
               <li><strong>后续深化：</strong>把受控衣色检测换成 YOLO / 开放词表视觉检测，在未见餐厅布局和多行人交互下继续测 RGB-D + 显式遮挡时长 + PPO-Lagrangian。</li>
             </ul>
@@ -8352,7 +8399,7 @@ body[data-view-mode="classic"] .room3d-root {
 
     <div class="sim-v10-actions">
       <button type="button" class="sim-v10-btn primary" id="simV10OpenModalBtn">▶ 放大观看 22.7s MuJoCo 演示</button>
-      <a class="sim-v10-btn" href="./occlusion-demo-v29/index.html" target="_blank" rel="noopener noreferrer">打开 v29 独立交互展台 ↗</a>
+      <a class="sim-v10-btn" href="./occlusion-demo-v30/index.html" target="_blank" rel="noopener noreferrer">打开 v30 独立交互展台 ↗</a>
       <a class="sim-v10-btn" href="https://github.com/clearyzm/mujoco-occlusion-nav" target="_blank" rel="noopener noreferrer">查看 GitHub 代码与实验文档 ↗</a>
     </div>
   </article>
@@ -8481,6 +8528,11 @@ body[data-view-mode="classic"] .room3d-root {
   .go2-btn:hover { opacity: 0.88; }
 </style>
 
+<details class="go2-pilot-fold reveal" id="go2-pilot-fold">
+  <summary>
+    <span>附：切入轮式防洒基准前的跨构型 3D PPO 先导验证（MuJoCo 4.1 · Unitree Go2 · 50 局安全距 0.57 → 1.03 m）</span>
+    <span class="go2-pilot-fold-tag">展开先导实录 ▾</span>
+  </summary>
 <article class="embodied-card go2-showcase-card reveal" id="go2-mujoco-results">
   <div class="research-focus-head">
     <div class="editorial-kicker" style="margin-bottom: 0;">STAGE 03 · CROSS-EMBODIMENT 3D RL PILOT · MUJOCO 4.1 (UNITREE GO2)</div>
@@ -8550,6 +8602,7 @@ body[data-view-mode="classic"] .room3d-root {
     </a>
   </div>
 </article>
+</details>
 <script>
   (function () {
     var v = document.getElementById('go2ShowcaseVideo');
@@ -8985,7 +9038,7 @@ body[data-view-mode="classic"] .room3d-root {
       </div>
       <h3 class="project-title" data-edit-id="project-embodied-title">具身智能<span class="em">安全视觉导航</span>与 IEEE RA-L 在审独立论文</h3>
       <p class="project-desc" data-edit-id="project-embodied-desc">
-        围绕室内轮式送餐机器人在行人临时遮挡下的安全与防洒导航，完成四步递进研究并形成独立一作论文（<strong>IEEE RA-L 在审，ID: 26-8010</strong>；Zenodo DOI: 10.5281/zenodo.25041458）：① 复现 CoRL 2025（GenSafeNav）1,000 局并完成 300 局遮挡压测；② 开源 MuJoCo 3D 餐厅 RGB-D 经典规划原型（v29）；③ 完成 MuJoCo 4.1 跨构型 3D PPO 先导验证；④ 构建 MuJoCo 4.1 轮式防洒盲区导航基准（600 局配对评测），提出有界遮挡时长信念与双约束 PPO-Lagrangian，将峰值晃动降低 54.7% 且取得最低行人碰撞率（2.67%，<em>p</em> = 0.014）。
+        围绕室内轮式送餐机器人在行人临时遮挡下的安全与防洒导航，完成四步递进研究并形成独立一作论文（<strong>IEEE RA-L 在审，ID: 26-8010</strong>；Zenodo DOI: 10.5281/zenodo.25041458）：① 复现 CoRL 2025（GenSafeNav）1,000 局并完成 300 局遮挡压测；② 开源 MuJoCo 3D 餐厅 RGB-D 经典规划原型（v30）；③ 完成 MuJoCo 4.1 跨构型 3D PPO 先导验证；④ 构建 MuJoCo 4.1 轮式防洒盲区导航基准（600 局配对评测），提出有界遮挡时长信念与双约束 PPO-Lagrangian，将峰值晃动降低 54.7% 且取得最低行人碰撞率（2.67%，<em>p</em> = 0.014）。
       </p>
       <div class="project-stats">
         <div class="project-stat">
@@ -8994,7 +9047,7 @@ body[data-view-mode="classic"] .room3d-root {
         </div>
         <div class="project-stat">
           <span class="project-stat-val">14,018 帧 · Diff=0</span>
-          <span class="project-stat-label">MuJoCo v29 餐厅原型审计复算</span>
+          <span class="project-stat-label">MuJoCo v30 餐厅原型审计复算</span>
         </div>
         <div class="project-stat">
           <span class="project-stat-val"><span class="em">IEEE RA-L</span> 在审</span>
@@ -16810,12 +16863,12 @@ body[data-view-mode="classic"] .room3d-root {
                   '</div>' +
                 '</div>' +
                 '<div class="drawer-card accent-left">' +
-                  '<div class="drawer-card-meta">STEP 02 · 经典规划基线 · MUJOCO RGB-D (v29)</div>' +
+                  '<div class="drawer-card-meta">STEP 02 · 经典规划基线 · MUJOCO RGB-D (v30)</div>' +
                   '<div class="drawer-card-title">MuJoCo 3D 室内餐厅 RGB-D 遮挡导航原型</div>' +
                   '<p class="drawer-card-sub">行人还在隔断后面时，机器人就先提前减速。放了 2852/2811 两个对比案例和 12 组新场景配对测试，验证提前制动加 41° 侧看的效果，14,018 帧速度指令复算无偏差。</p>' +
                   '<div class="drawer-v10-video-wrap" data-drawer-video-wrap="1">' +
-                    '<video controls playsinline muted loop preload="metadata" poster="./occlusion-demo-v29/poster.jpg" src="./occlusion-demo-v29/demo.mp4"></video>' +
-                    '<div class="drawer-v10-fallback is-hidden">22.7s MuJoCo 实录演示 · 上传 ./occlusion-demo-v29/demo.mp4 后自动播放</div>' +
+                    '<video controls playsinline muted loop preload="metadata" poster="./occlusion-demo-v30/poster.jpg" src="./occlusion-demo-v30/demo.mp4"></video>' +
+                    '<div class="drawer-v10-fallback is-hidden">22.7s MuJoCo 实录演示 · 上传 ./occlusion-demo-v30/demo.mp4 后自动播放</div>' +
                   '</div>' +
                   '<div class="drawer-v10-stats">' +
                     '<div class="drawer-v10-stat"><strong>12/12 · 0 碰撞</strong><span>新场景配对 Look</span></div>' +
@@ -16824,7 +16877,7 @@ body[data-view-mode="classic"] .room3d-root {
                   '</div>' +
                   '<p class="drawer-card-sub" style="font-size:0.76rem;opacity:0.86;">注：这一步用的是已知地图和受控衣色（小样本验证），人工阈值不好泛化，所以后面转向了第三步的强化学习。</p>' +
                   '<div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;gap:0.5rem;">' +
-                    '<a class="room3d-btn primary" href="./occlusion-demo-v29/index.html" target="_blank" rel="noopener noreferrer">进入 3D 交互探索 (v29) ↗</a>' +
+                    '<a class="room3d-btn primary" href="./occlusion-demo-v30/index.html" target="_blank" rel="noopener noreferrer">进入 3D 交互探索 (v30) ↗</a>' +
                     '<button type="button" class="room3d-btn" data-jump-classic-anchor="#sim-results">查看实验表与消融 →</button>' +
                     '<a class="room3d-btn" href="https://github.com/clearyzm/mujoco-occlusion-nav" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>' +
                   '</div>' +
@@ -16854,7 +16907,7 @@ body[data-view-mode="classic"] .room3d-root {
                 '<div class="drawer-card accent-left">' +
                   '<div class="drawer-card-meta">RESEARCH 01 · EMBODIED AI · 核心方向</div>' +
                   '<div class="drawer-card-title">具身智能安全视觉导航与 IEEE RA-L 在审独立论文</div>' +
-                  '<p class="drawer-card-sub">从 CoRL 2025 压测（碰撞 2.0% → 16.0%）、MuJoCo v29 3D 餐厅原型到 Go2 跨构型先导，最终收束为 IEEE RA-L 在审独立论文（ID: 26-8010）：600 局配对评测将峰值液体晃动压低 54.7%、碰撞率降至 2.67%（p=0.014）。</p>' +
+                  '<p class="drawer-card-sub">从 CoRL 2025 压测（碰撞 2.0% → 16.0%）、MuJoCo v30 3D 餐厅原型到 Go2 跨构型先导，最终收束为 IEEE RA-L 在审独立论文（ID: 26-8010）：600 局配对评测将峰值液体晃动压低 54.7%、碰撞率降至 2.67%（p=0.014）。</p>' +
                   '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.35rem;">' +
                     '<a class="drawer-link" href="https://doi.org/10.5281/zenodo.25041458" target="_blank" rel="noopener noreferrer">Zenodo 预印本 ↗</a>' +
                     '<a class="drawer-link" href="https://github.com/clearyzm/mujoco-occlusion-nav" target="_blank" rel="noopener noreferrer">主基准仓库 ↗</a>' +
@@ -19298,7 +19351,7 @@ body[data-view-mode="classic"] .room3d-root {
     delivery: '在深圳极客跳动（2026.06–2026.08）担任项目助理期间，我独立推进了 10+ 多端客户项目（App/Web/小程序/企业系统，10 人团队，最高并行 6 项，按期上线率 90%+）；完成了 50+ 项第三方平台接入（微信/支付宝支付、云/OSS、DNS 解析与 ICP 备案、短信/IM/电子签约/地图 API），并主导 Apple App Store、Google Play 及主流安卓商店 10+ 版本提审上架，还用 Codex + 30+ AI Skill 将客户漏回核查从 10 分钟压至 1 分钟。',
     traffic: '我的国家级大学生创新训练计划课题是「智能交通信号控制系统」（2025.03–2026.04，已顺利结项并获软件著作权登记 1 项）。系统采用“交通感知—流量预测—配时决策—规则校验—结果展示”五层闭环，融合 YOLOv8/OpenCV、LSTM+Transformer 与 DDQN 强化学习，并引入最小绿灯/行人过街/相位互斥等硬性安全约束，在 Vissim 仿真中较定周期方案降低 18% 平均车辆延误。',
     embodied: '作为一名 Explorer（探索者），我在走过制造业、互联网与央国企一线后，越来越笃定具身智能是 AI 走向物理世界的关键浪潮。我目前聚焦室内轮式送餐机器人的遮挡感知安全视觉导航，已独立完成 600 局防洒盲区基准与双约束 PPO-Lagrangian 论文（IEEE RA-L 在审，ID: 26-8010，Zenodo DOI: 10.5281/zenodo.25041458），接下来正向真实 RGB-D 视觉、密集人群场景与 Sim2Real 真机演进。',
-    sim: '我面向室内轮式送餐机器人的安全视觉导航研究已形成一条完整主线：先通过 CoRL 2025 压测发现 1.5s 临时遮挡下碰撞率飙升 8 倍（2.0% → 16.0%），再搭建 MuJoCo 3D 餐厅经典基线（v29 交互版）与 Go2 跨构型 3D PPO 先导，最终收束为独立一作论文（IEEE RA-L 在审，ID: 26-8010，Zenodo DOI: 10.5281/zenodo.25041458）——在 600 局配对防洒盲区基准中将峰值液体晃动降低 54.7%（41.37° → 18.73°）、碰撞率压至 2.67%（p = 0.014）。接下来将继续向真实 RGB-D 视觉前端、多行人复杂场景与轮式 Sim2Real 演进。点小屋里的「💻 书桌」就能查看全部细节！',
+    sim: '我面向室内轮式送餐机器人的安全视觉导航研究已形成一条完整主线：先通过 CoRL 2025 压测发现 1.5s 临时遮挡下碰撞率飙升 8 倍（2.0% → 16.0%），再搭建 MuJoCo 3D 餐厅经典基线（v30 交互版）与 Go2 跨构型 3D PPO 先导，最终收束为独立一作论文（IEEE RA-L 在审，ID: 26-8010，Zenodo DOI: 10.5281/zenodo.25041458）——在 600 局配对防洒盲区基准中将峰值液体晃动降低 54.7%（41.37° → 18.73°）、碰撞率压至 2.67%（p = 0.014）。接下来将继续向真实 RGB-D 视觉前端、多行人复杂场景与轮式 Sim2Real 演进。点小屋里的「💻 书桌」就能查看全部细节！',
     aiops: '「AI 多渠道内容运营中心」是我在极客跳动推动内部上线的真实 AI 产品，覆盖官网、公众号与小红书三渠道，打通“选题—检索—生成—配图—质检—复核—草稿”端到端链路，把一次跨三渠道内容工作量从 3 天压缩到了半天。',
     audit: '「间接提示词注入下的 AI 审计证据完整性研究」基于美国 SEC Company Facts 公开财务数据构建 Python 评测基准，采集分析 132 条 LLM 推理轨迹，从来源、主体、报告期、数据定位与结论支撑 5 个维度，系统评测财务文档内嵌恶意指令时 LLM 审计结论的可靠性。',
     moying: '「墨影 AI 漫剧创作平台」是我探索的多模态创作者一体化工作台，将文字、图像、视频、音频、画布与短剧生产链路整合至同一界面。',
@@ -19376,7 +19429,7 @@ body[data-view-mode="classic"] .room3d-root {
     yuefusi: 'At Shenzhen Yuefusi Technology (Oct–Nov 2026), I managed project initiation and approved-sample archives, coordinated sample assembly and testing reports, and tracked manual/shipping-mark schedules.',
     traffic: 'My National Innovation Program project is an Intelligent Traffic Signal Control System (completed, 1 software copyright) combining YOLOv8/OpenCV, gated LSTM-Transformer, and DDQN with hard safety constraints—cutting average vehicle delay by 18% in VISSIM.',
     embodied: 'As an Explorer who stepped across manufacturing, tech startups, and SOEs, I see Embodied AI as the defining wave bringing AI into physical spaces. My sole-author manuscript on occlusion-duration-aware anti-spill wheeled navigation (600-rollout MuJoCo 4.1 benchmark) is under review at IEEE RA-L (ID: 26-8010; Zenodo DOI: 10.5281/zenodo.25041458), and I am now extending toward noisy RGB-D perception, denser crowds, and Sim2Real transfer.',
-    sim: 'My occlusion-aware safe visual navigation work follows one continuous arc: starting from CoRL 2025 stress tests (8× collision spike under 1.5s occlusion), a MuJoCo 3D restaurant RGB-D classical baseline (v29 showcase), and a Go2 3D PPO pilot, it converged into a sole-author manuscript under review at IEEE RA-L (ID: 26-8010; Zenodo DOI: 10.5281/zenodo.25041458)—cutting peak liquid slosh by 54.7% (41.37° → 18.73°) and pedestrian collisions to 2.67% (p = 0.014) across 600 paired rollouts. Next steps extend toward noisy RGB-D perception, denser crowds, and wheeled Sim2Real transfer. Click the Desk to explore!',
+    sim: 'My occlusion-aware safe visual navigation work follows one continuous arc: starting from CoRL 2025 stress tests (8× collision spike under 1.5s occlusion), a MuJoCo 3D restaurant RGB-D classical baseline (v30 showcase), and a Go2 3D PPO pilot, it converged into a sole-author manuscript under review at IEEE RA-L (ID: 26-8010; Zenodo DOI: 10.5281/zenodo.25041458)—cutting peak liquid slosh by 54.7% (41.37° → 18.73°) and pedestrian collisions to 2.67% (p = 0.014) across 600 paired rollouts. Next steps extend toward noisy RGB-D perception, denser crowds, and wheeled Sim2Real transfer. Click the Desk to explore!',
     aiops: 'The Multichannel AI Content Operations Center is an internal platform I delivered across Web, WeChat, and Xiaohongshu—compressing 3-channel content production from ~3 days to ~0.5 day with human-in-the-loop guardrails.',
     audit: 'My independent AI Audit Safety study builds a Python benchmark on US SEC Company Facts data, analyzing 132 LLM inference traces across 5 dimensions to evaluate audit evidence integrity under indirect prompt injection.',
     moying: 'Moying AI Comic Drama Studio is a unified multimodal creator workspace integrating text, image, video, audio, canvas, and short-drama Agent workflows.',
@@ -19700,10 +19753,10 @@ body[data-view-mode="classic"] .room3d-root {
         if (document.body.classList.contains('editing-active')) return;
         var isEn = document.documentElement.getAttribute('data-lang') === 'en';
         openVideoModal(
-          './occlusion-demo-v29/demo.mp4',
+          './occlusion-demo-v30/demo.mp4',
           'STAGE 02 · LOG REPLAY',
           isEn ? 'MuJoCo RGB-D Occlusion-Aware Navigation Demo (22.7s)' : 'MuJoCo RGB-D 遮挡感知安全导航实录演示（22.7s）',
-          { kicker: 'STAGE 02 · MUJOCO RGB-D (v29 · CASE 2852 BRAKE)', hideTo3d: true }
+          { kicker: 'STAGE 02 · MUJOCO RGB-D (v30 · CASE 2852 BRAKE)', hideTo3d: true }
         );
       });
     }
@@ -20162,8 +20215,8 @@ body[data-view-mode="classic"] .room3d-root {
     ['[data-edit-id="arc-3-desc"]', 'Exploring table-aligned wheeled delivery ergonomics and domain-randomized Sim2Real validation in physical indoor spaces.'],
     ['[data-edit-id="prior-evo-title"]', 'Prior Evolution: From Failure Diagnosis &amp; Classical Baseline to Cross-Embodiment RL'],
     ['[data-edit-id="prior-evo-sub"]', 'Before converging into the sole-author manuscript above, this research progressed through three grounded steps: stress-testing SOTA failure modes, diagnosing a 3D classical planner, and piloting 3D RL avoidance.'],
-    ['[data-edit-id="sim-results-title"]', 'Step 2: MuJoCo 3D Restaurant RGB-D Occlusion Navigation Prototype (v29)'],
-    ['[data-edit-id="sim-results-desc"]', 'To tackle the occlusion collisions found in Step 1, I built a restaurant RGB-D navigation prototype in MuJoCo 3.3.7 (v29). Using the last visible frames before a partition blocks the view, it estimates the crossing zone and adds <strong>early braking (Brake)</strong> plus a <strong>low-speed 41° side view (Look)</strong>. Across 12 fresh paired trials, arrivals rose from 8/12 to 12/12 with 0 diff across 14,018 recomputed commands—while also showing how quickly fixed routes and hand-tuned thresholds hit a ceiling, leading to the RL policy in Step 3.'],
+    ['[data-edit-id="sim-results-title"]', 'Step 2: MuJoCo 3D Restaurant RGB-D Occlusion Navigation Prototype (v30)'],
+    ['[data-edit-id="sim-results-desc"]', 'To tackle the occlusion collisions found in Step 1, I built a restaurant RGB-D navigation prototype in MuJoCo 3.3.7 (v30). Using the last visible frames before a partition blocks the view, it estimates the crossing zone and adds <strong>early braking (Brake)</strong> plus a <strong>low-speed 41° side view (Look)</strong>. Across 12 fresh paired trials, arrivals rose from 8/12 to 12/12 with 0 diff across 14,018 recomputed commands—while also showing how quickly fixed routes and hand-tuned thresholds hit a ceiling, leading to the RL policy in Step 3.'],
     ['[data-edit-id="stage3-title"]', 'Step 3: Cross-Embodiment 3D RL Pilot — MuJoCo 4.1 Occlusion-Aware Safe Navigation'],
     ['[data-edit-id="stage3-desc"]', 'To move past the manual tuning limits of Step 2, I built a 3D <strong>PPO</strong> navigation testbed in MuJoCo 4.1 (<code>MjSpec</code>). In an L-shaped blind corridor with a moving pedestrian, top-mounted 5-ray LiDAR (±75°), and visibility-gated 13-D observations, 50-seed paired evaluation shows Risk-Aware PPO maintains 100% success and 0.0% collisions while raising minimum pedestrian clearance from 0.57 m to 1.03 m (+80.7%), with a 9.1% increase in average travel time (9.20 → 10.04 s).'],
     ['[data-edit-id="stage3-glide-note"]', '<strong>Note on Go2\'s gliding motion:</strong> Go2 glides rather than trots in the clip because this test only trains the high-level planar velocity policy (v, ω); the base tracks commands via a velocity/attitude stabilizer while the 12 leg joints stay in a nominal damped standing posture. Keeping locomotion abstracted lets 4-core CPU training focus strictly on avoidance behavior without gait-control overhead, and the planar velocity interface carries over directly to a wheeled delivery chassis.'],
@@ -20172,6 +20225,7 @@ body[data-view-mode="classic"] .room3d-root {
     ['[data-edit-id="stage3-limits"]', '<strong>Training setup:</strong> 4-core parallel PPO (200k steps), top-mounted 5-ray LiDAR (±75°), single-pedestrian L-shaped blind corridor; Explained Var reaches 0.997 at convergence.'],
     ['[data-edit-id="stage4-title"]', 'Core Milestone: Anti-Spill Wheeled Blind-Corner Benchmark &amp; Dual-Constraint PPO-Lagrangian Paper (Under Review at IEEE RA-L)'],
     ['[data-edit-id="stage4-desc"]', 'Consolidates the prior diagnosis, classical baseline, and RL pilot into the sole-author manuscript <strong><em>Occlusion-Duration-Aware Constrained Reinforcement Learning for Anti-Spill Wheeled Food-Delivery Navigation</em></strong> (under review at <strong>IEEE Robotics and Automation Letters</strong>, Manuscript ID: <code>26-8010</code>; preprint archived on Zenodo). Built a reproducible MuJoCo 4.1 benchmark pairing a 3-DOF non-holonomic wheeled base, 3D raycast LiDAR, an upstream glass glance window, and a 2D damped-pendulum liquid-slosh oscillator, and proposed a dual-constraint PPO-Lagrangian controller with a 6-D bounded reflective occlusion-duration belief.'],
+    ['[data-edit-id="stage4-vid-caption"]', 'MuJoCo 4.1 wheeled food-delivery 3-way rollout: Left (Unconstrained PPO) | Center (Safe+Slosh PPO-Lag, No Mem) | Right (Ours: Bounded Occ-Mem + Dual PPO-Lag), showing live speed v, clearance Clr, and liquid slosh angle.'],
     ['[data-edit-id="stage4-fig-caption"]', 'Closed-loop architecture: MuJoCo 4.1 anti-spill blind-corner benchmark → 6-D bounded reflective occlusion-duration belief → dual-multiplier PPO-Lagrangian → smoothed diff-drive actuation (20 Hz).'],
     ['[data-edit-id="stage4-ongoing"]', '<strong>Current Scope &amp; Ongoing Refinement:</strong> This manuscript establishes the first closed-loop milestone under geometric ray visibility, a single-corridor topology, and a 2D damped-pendulum slosh model; ongoing work incorporates reviewer feedback, recurrent/safety-filter baselines, real RGB-D perception, and denser multi-pedestrian layouts.'],
     ['[data-edit-id="stage4-note"]', '<strong>600-Rollout Paired Benchmark Takeaways:</strong> Across 3 training seeds × 50 unseen test episodes per method, our controller cuts peak liquid slosh by 54.7% vs. unconstrained PPO (41.37° → 18.73°); significantly outperforms 4-frame stacking on clearance (0.96 m vs. 0.88 m), peak slosh (18.73° vs. 21.64°), spill violations (45.33% vs. 60.67%, all <em>p</em> &lt; 0.001), and pedestrian collisions (2.67% vs. 6.67%, <em>p</em> = 0.014); and cuts cross-seed success-rate and travel-time variance by &gt;2× and 5.75× vs. memoryless constrained RL. A single-seed belief ablation further shows corridor-bounded reflection eliminates the 22.0% collision failure caused by naive unbounded extrapolation when occluded pedestrians reverse direction.'],
@@ -20179,7 +20233,7 @@ body[data-view-mode="classic"] .room3d-root {
     ['[data-edit-id="sim-v10-de-note"]', 'Four fresh seeds (2951–2954) × three pedestrian scripts (reverse crossing, double pause, turn away), kept separate from development cases. Paired block bootstrap (10,000 resamples): Look adds +0.695 s mean wait over Full (95% CI [0.355, 0.902] s). Averages include all episodes (early collisions shorten Full times); small-sample pilot without real-world safety claims.'],
     ['[data-edit-id="sim-v10-pilot-note"]', 'These two cases show both failure modes: without braking, a sudden reverse crossing causes a collision (Case 2852); with braking alone, a pedestrian walking away leaves the robot stuck until the 30 s timeout (Case 2811). Adding a 41° side view fixes both, though it still depends on a known map, 1.30 m stand-off, and 0.12 risk threshold.'],
     ['[data-edit-id="sim-v10-limits-list"]', '<li>Uses calibrated 480 × 360 RGB-D in MuJoCo 3.3.7 with controlled clothing colors rather than open-world pedestrian detection or appearance Re-ID.</li><li>Assumes a known static map, ideal localization, scripted pedestrians, and fixed-route speed control (41° turn modeled instantaneously at the same optical center).</li><li>The 0.12 risk threshold is uncalibrated; 12 fresh trials are a small-sample pilot and do not guarantee real-world safety.</li>'],
-    ['[data-edit-id="sim-v10-roadmap-list"]', '<li><strong>14,018-Frame Zero-Diff Audit:</strong> Covers 42 conditions and 102 episode logs (90 new + 12 reference); recomputing all 14,018 velocity commands from saved observations gives 0 max diff (full replay and <code>runs.csv</code> inside the v29 studio).</li><li><strong>Moving to Stage 03 (Completed Pilot):</strong> Fixed-route speed tuning and manual thresholds are hard to generalize to complex layouts, leading directly to the PPO policy in Stage 03 (MuJoCo 4.1) below.</li><li><strong>Next Steps:</strong> Replace controlled clothing colors with YOLO/open-vocab detectors and test RGB-D + explicit occlusion duration + PPO-Lagrangian on unseen multi-pedestrian restaurant layouts.</li>'],
+    ['[data-edit-id="sim-v10-roadmap-list"]', '<li><strong>14,018-Frame Zero-Diff Audit:</strong> Covers 42 conditions and 102 episode logs (90 new + 12 reference); recomputing all 14,018 velocity commands from saved observations gives 0 max diff (full replay and <code>runs.csv</code> inside the v30 studio).</li><li><strong>Moving to Stage 03 (Completed Pilot):</strong> Fixed-route speed tuning and manual thresholds are hard to generalize to complex layouts, leading directly to the PPO policy in Stage 03 (MuJoCo 4.1) below.</li><li><strong>Next Steps:</strong> Replace controlled clothing colors with YOLO/open-vocab detectors and test RGB-D + explicit occlusion duration + PPO-Lagrangian on unseen multi-pedestrian restaurant layouts.</li>'],
     ['[data-edit-id="teaser-product-title"]', 'From Simulation to Physical Spaces: Perception, Chassis &amp; Sim2Real Evolution'],
     ['[data-edit-id="teaser-product-desc"]', 'While the current RA-L manuscript completes the first controlled simulation loop, bridging into dependable real-world service spaces requires tackling three concrete next steps:'],
     ['[data-edit-id="s2r-1-title"]', 'Noisy RGB-D Occlusion Perception'],
@@ -20226,7 +20280,7 @@ body[data-view-mode="classic"] .room3d-root {
     ['[data-edit-id="projects-title"]', 'Selected Work &amp; <span class="accent">Research</span>.'],
     ['[data-edit-id="projects-intro"]', 'Spanning embodied AI safe visual navigation, DRL traffic control, enterprise AI delivery, and an independent full-stack site—tested against real scenarios and metrics.'],
     ['[data-edit-id="project-embodied-title"]', 'Embodied AI <span class="em">Safe Visual Navigation</span> &amp; IEEE RA-L Manuscript'],
-    ['[data-edit-id="project-embodied-desc"]', 'Four-stage research on occlusion-aware safe &amp; anti-spill navigation for wheeled delivery robots, culminating in a sole-author manuscript (<strong>Under Review at IEEE RA-L, ID: 26-8010</strong>; Zenodo DOI: 10.5281/zenodo.25041458): (1) CoRL 2025 GenSafeNav 1,300-ep repro &amp; occlusion stress test; (2) MuJoCo 3D restaurant RGB-D classical baseline (v29); (3) MuJoCo 4.1 cross-embodiment 3D PPO pilot; and (4) MuJoCo 4.1 600-rollout anti-spill wheeled benchmark with bounded occlusion-duration belief + dual PPO-Lagrangian (54.7% peak slosh reduction, lowest 2.67% pedestrian collision rate, <em>p</em> = 0.014).'],
+    ['[data-edit-id="project-embodied-desc"]', 'Four-stage research on occlusion-aware safe &amp; anti-spill navigation for wheeled delivery robots, culminating in a sole-author manuscript (<strong>Under Review at IEEE RA-L, ID: 26-8010</strong>; Zenodo DOI: 10.5281/zenodo.25041458): (1) CoRL 2025 GenSafeNav 1,300-ep repro &amp; occlusion stress test; (2) MuJoCo 3D restaurant RGB-D classical baseline (v30); (3) MuJoCo 4.1 cross-embodiment 3D PPO pilot; and (4) MuJoCo 4.1 600-rollout anti-spill wheeled benchmark with bounded occlusion-duration belief + dual PPO-Lagrangian (54.7% peak slosh reduction, lowest 2.67% pedestrian collision rate, <em>p</em> = 0.014).'],
     ['[data-edit-id="project-traffic-title"]', 'Intelligent <span class="em">Traffic Signal Control</span> System'],
     ['[data-edit-id="project-traffic-desc"]', 'National Innovation Program project combining YOLOv8/OpenCV perception, gated LSTM-Transformer forecasting, and DDQN with hard safety constraints—reducing average vehicle delay by 18% in VISSIM simulation, with 1 registered software copyright.'],
     ['[data-edit-id="project-audit-title"]', 'Audit Evidence Integrity under <span class="em">Indirect Prompt Injection</span>'],
@@ -20513,21 +20567,21 @@ body[data-view-mode="classic"] .room3d-root {
     'SIMULATION RESULTS · 具身智能仿真成果': 'SIMULATION RESULTS · EMBODIED AI',
     'SIMULATION RESULTS · 制作中': 'SIMULATION RESULTS · IN PROGRESS',
     '演示视频待同步至站点媒体目录': 'Demo Video Pending Media Upload',
-    '上传 ./occlusion-demo-v29/demo.mp4 与 poster.jpg 后即可自动播放，也可点上方入口看完整回放。': 'Upload ./occlusion-demo-v29/demo.mp4 and poster.jpg to enable playback, or open the interactive studio above.',
+    '上传 ./occlusion-demo-v30/demo.mp4 与 poster.jpg 后即可自动播放，也可点上方入口看完整回放。': 'Upload ./occlusion-demo-v30/demo.mp4 and poster.jpg to enable playback, or open the interactive studio above.',
     '实测对比动图 · Episode #6（全可见平滑绕行 vs. 1.5s 临时遮挡碰撞）': 'Measured Comparison GIF · Episode #6 (Full Visibility vs. 1.5s Occlusion Collision)',
     'Ours_GST (05207.pt) · 同场景同权重': 'Ours_GST (05207.pt) · Identical Scene & Weight',
     '将 ppt_v3_rank2_ep6_collision_compare.gif 重命名为 gensafenav_ep6_occlusion_compare.gif 上传至 ./media/ 即可自动播放': 'Rename ppt_v3_rank2_ep6_collision_compare.gif to ./media/gensafenav_ep6_occlusion_compare.gif to enable playback.',
     '左屏全可见下，机器人大弧线平滑绕行并安全抵达绿星；右屏同一场景加入 1.5s 临时遮挡（红色虚线 ?）后，行人刚恢复可见（橙色虚线外圈 !）时轨迹预测与安全校准断档，机器人于 5.75s 切入人群发生碰撞。': 'Left (full visibility): the robot smoothly arcs around the crowd to the goal. Right (same scene & weight with 1.5s occlusion, red dashed ?): when pedestrians just reappear (orange dashed halo !), trajectory prediction and safety calibration lag behind, causing a collision at 5.75s.',
     'Episode #6 同场景对比动图 · 上传 ./media/gensafenav_ep6_occlusion_compare.gif 后自动播放': 'Episode #6 side-by-side GIF · Auto-plays once ./media/gensafenav_ep6_occlusion_compare.gif is uploaded',
     '我的遮挡压测脚本 (GitHub) ↗': 'My Occlusion Stress Script (GitHub) ↗',
-    'v29 交互回放': 'v29 Interactive Replay',
-    'MuJoCo · OCCLUSION STUDIO v29 · 配对实验与 3D 回放': 'MuJoCo · OCCLUSION STUDIO v29 · PAIRED TRIALS & 3D REPLAY',
+    'v30 交互回放': 'v30 Interactive Replay',
+    'MuJoCo · OCCLUSION STUDIO v30 · 配对实验与 3D 回放': 'MuJoCo · OCCLUSION STUDIO v30 · PAIRED TRIALS & 3D REPLAY',
     '4.50 秒限速，7.35 秒重新检出行人。': 'Speed limited at 4.50 s, pedestrian reacquired at 7.35 s.',
     '以 2852 号案例为例：原方案在 8.148 秒就撞上了；加上提前制动后，行人在隔断后面还没露头，机器人就会先压低速度，等对方通过再起步，最终 21.15 秒到达，人机最小间距 0.759 米。': 'In Case 2852, the original planner hit the collision threshold at 8.148 s. With early braking, the robot slows while the pedestrian is still behind the partition, yields, and arrives at 21.15 s with 0.759 m minimum clearance.',
-    '进入 3D 交互回放与配对实验 (v29) ↗': 'Launch 3D Replay & Paired Trials (v29) ↗',
+    '进入 3D 交互回放与配对实验 (v30) ↗': 'Launch 3D Replay & Paired Trials (v30) ↗',
     '逐帧对照选速与轨迹 ↗': 'Compare Speed Decisions Frame-by-Frame ↗',
     '另外跑了 12 组新场景配对测试：原方案到达 8/12，制动加侧看到达 12/12，平均等待从 1.53 秒增加到 2.23 秒（已知地图 + 受控衣色，仅作小样本验证）。': 'In 12 separate paired trials, arrivals rose from 8/12 (Full) to 12/12 (Look) while mean wait rose from 1.53 to 2.23 s (known map & controlled clothing colors, small-sample pilot).',
-    '进入 3D 交互探索 (v29) ↗': 'Launch 3D Studio (v29) ↗',
+    '进入 3D 交互探索 (v30) ↗': 'Launch 3D Studio (v30) ↗',
     '查看实验表与消融 →': 'View Tables & Ablation →',
     '01 预估横穿位置': '01 Estimate Crossing',
     '0:00 · 遮挡前观测': '0:00 · Pre-Occlusion Obs',
@@ -20586,9 +20640,9 @@ body[data-view-mode="classic"] .room3d-root {
     '25.80 s 顺利到达': '25.80 s arrival',
     '低速侧看 41° → 10.80 s 起连续 3 帧深度确认畅通': '41° side view → 3 clear depth frames from 10.80 s',
     'KNOWN LIMITATIONS · 已知局限与边界': 'KNOWN LIMITATIONS · CURRENT SCOPE',
-    'VERIFICATION & EVOLUTION · v29 审计与向 Stage 03 演进': 'VERIFICATION & EVOLUTION · v29 AUDIT TO STAGE 03',
+    'VERIFICATION & EVOLUTION · v30 审计与向 Stage 03 演进': 'VERIFICATION & EVOLUTION · v30 AUDIT TO STAGE 03',
     '▶ 放大观看 22.7s MuJoCo 演示': '▶ Expand 22.7s MuJoCo Demo',
-    '打开 v29 独立交互展台 ↗': 'Open v29 Interactive Studio ↗',
+    '打开 v30 独立交互展台 ↗': 'Open v30 Interactive Studio ↗',
     '查看 GitHub 代码与实验文档 ↗': 'View Code & Docs on GitHub ↗',
     '✓ 感知约束模式：提前减速绕让': '✓ Risk-Aware: Proactive Yield & Margin',
     '临近墙角盲区主动减速并向南侧留出宽余安全距（~1.2m），全程平滑通行、不触发急刹。': 'Decelerates proactively before the blind corner and yields south (~1.2m clearance), zero emergency braking.',
@@ -20597,8 +20651,8 @@ body[data-view-mode="classic"] .room3d-root {
     '1,300 局': '1,300 Ep',
     'CoRL 2025 复现与遮挡压测': 'CoRL 2025 Repro & Stress Test',
     '14,018 帧 · Diff=0': '14,018 Fr · Diff=0',
-    'MuJoCo v29 餐厅原型审计复算': 'MuJoCo v29 Prototype Audit',
-    '22.7s MuJoCo 实录演示 · 上传 ./occlusion-demo-v29/demo.mp4 后自动播放': '22.7s MuJoCo log replay · Auto-plays once ./occlusion-demo-v29/demo.mp4 is uploaded',
+    'MuJoCo v30 餐厅原型审计复算': 'MuJoCo v30 Prototype Audit',
+    '22.7s MuJoCo 实录演示 · 上传 ./occlusion-demo-v30/demo.mp4 后自动播放': '22.7s MuJoCo log replay · Auto-plays once ./occlusion-demo-v30/demo.mp4 is uploaded',
     '12/12 · 0 碰撞': '12/12 · 0 Col.',
     '新场景配对 Look': 'Fresh Paired Look',
     '侧看 41° 破超时': '41° Side View Fix',
@@ -20820,7 +20874,7 @@ body[data-view-mode="classic"] .room3d-root {
     ' 安全距': ' Clearance',
     '室内轮式送餐机器人：临时遮挡下的安全视觉导航': 'Wheeled Food-Delivery Robot: Occlusion-Aware Safe Navigation',
     'STEP 01 · 失效边界诊断 · CORL 2025': 'STEP 01 · FAILURE DIAGNOSIS · CORL 2025',
-    'STEP 02 · 经典规划基线 · MUJOCO RGB-D (v29)': 'STEP 02 · CLASSICAL BASELINE · MUJOCO RGB-D (v29)',
+    'STEP 02 · 经典规划基线 · MUJOCO RGB-D (v30)': 'STEP 02 · CLASSICAL BASELINE · MUJOCO RGB-D (v30)',
     'MuJoCo 3D 室内餐厅 RGB-D 遮挡导航原型': 'MuJoCo 3D Restaurant RGB-D Navigation Prototype',
     'STEP 03 · 3D 跨构型 RL 先导 · MUJOCO 4.1': 'STEP 03 · CROSS-EMBODIMENT 3D RL PILOT · MUJOCO 4.1',
     'MuJoCo 4.1 遮挡感知 PPO 安全导航先导验证': 'MuJoCo 4.1 Occlusion-Aware PPO Safety Pilot',
@@ -20837,8 +20891,10 @@ body[data-view-mode="classic"] .room3d-root {
     'Stage 1-2 仓库 ↗': 'Stage 1–2 Repo ↗',
     'Stage 3 仓库 ↗': 'Stage 3 Repo ↗',
     '查看具身安全导航研究 ↓': 'Explore Embodied Navigation ↓',
-    '局限性、v29 审计与演进路线': 'Limitations, v29 Audit & Evolution',
+    '局限性、v30 审计与演进路线': 'Limitations, v30 Audit & Evolution',
     '点击展开载体探索与 Sim2Real 规划说明': 'Click to expand wheeled chassis & Sim2Real roadmap',
+    '附：切入轮式防洒基准前的跨构型 3D PPO 先导验证（MuJoCo 4.1 · Unitree Go2 · 50 局安全距 0.57 → 1.03 m）': 'Appendix: Prior Cross-Embodiment 3D PPO Pilot (MuJoCo 4.1 · Unitree Go2 · 50-Seed Clearance 0.57 → 1.03 m)',
+    '展开先导实录 ▾': 'Expand Pilot ▾',
     'LLM 推理轨迹评测': 'LLM Inference Traces',
     '证据完整性基准': 'Evidence Integrity Dimensions',
     ' 条': ' Traces',
@@ -20972,6 +21028,6 @@ body[data-view-mode="classic"] .room3d-root {
   }
 })();
 </script>
-<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href^="./occlusion-demo-v29/index.html"]');if(a){var u=new URL(a.href);u.search=document.documentElement.getAttribute('data-lang')==='en'?'?lang=en':'';a.href=u.href;}},true);</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href^="./occlusion-demo-v30/index.html"]');if(a){var u=new URL(a.href);u.search=document.documentElement.getAttribute('data-lang')==='en'?'?lang=en':'';a.href=u.href;}},true);</script>
 </body>
 </html>
